@@ -247,14 +247,33 @@
                     </div>
                 </div>
 
-                <!-- 3. Pengaturan KKM & Persentase -->
+                <!-- 3. Pengaturan Kop Madrasah, Tahun Ajaran, Semester & KKM -->
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-2.5">
                     <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                         <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-[10px]">3</span>
-                        KKM & Rumus Persentase
+                        Identitas Leger & KKM
                     </h2>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Madrasah</label>
+                        <input type="text" id="school-name-input" value="MADRASAH IBTIDAIYAH (MI) AL INAYAH" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">Tahun Ajaran</label>
+                            <input type="text" id="academic-year-input" value="2026/2027" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">Semester</label>
+                            <select id="semester-input" onchange="updateHeaderSubtitle()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                <option value="I (Ganjil)" selected>I (Ganjil)</option>
+                                <option value="II (Genap)">II (Genap)</option>
+                            </select>
+                        </div>
+                    </div>
                     
-                    <div class="grid grid-cols-3 gap-2 items-end">
+                    <div class="grid grid-cols-3 gap-2 items-end pt-1">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">KKM</label>
                             <input type="number" id="kkm-input" value="75" min="0" max="100" onchange="recalculateAll()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -280,31 +299,43 @@
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Pilih Wali Kelas</label>
                         <select id="wali-kelas-preset" onchange="applyWaliKelasPreset()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-medium bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
                             <option value="">-- Pilih Kelas / Guru --</option>
-                            <option value="I.|Siswanti Septiana, S.Pd.I.|5250762665300003">Kelas I - Siswanti Septiana, S.Pd.I.</option>
-                            <option value="II.A|Meliana Yulianti, S.Pd.|20229885187001">Kelas II.A - Meliana Yulianti, S.Pd.</option>
-                            <option value="II.B|Jajang Rahmat, S.Pd.I|0856758660200022">Kelas II.B - Jajang Rahmat, S.Pd.I</option>
-                            <option value="III.|Suhemi, S.Hum.|9949757660300002">Kelas III - Suhemi, S.Hum.</option>
-                            <option value="IV.|Abdul Majid, S.Pd.I.|2045753656200013">Kelas IV - Abdul Majid, S.Pd.I.</option>
-                            <option value="V.A|Abdul Qosim Junaedi, S.Pd.|8463750652200012">Kelas V.A - Abdul Qosim Junaedi, S.Pd.</option>
-                            <option value="V.B|Siti Zubaidah, S.Pd.I.|20229885180001">Kelas V.B - Siti Zubaidah, S.Pd.I.</option>
-                            <option value="VI.A|Mulyadi, S.Pd.I.|5549752653110022">Kelas VI.A - Mulyadi, S.Pd.I.</option>
-                            <option value="VI.B|Sidik Irawan, S.Pd.|20229885192001">Kelas VI.B - Sidik Irawan, S.Pd.</option>
+                            <option value="I.|Siswanti Septiana, S.Pd.I.|5250762665300003|NUPTK">Kelas I - Siswanti Septiana, S.Pd.I.</option>
+                            <option value="II.A|Meliana Yulianti, S.Pd.|20229885187001|PegID">Kelas II.A - Meliana Yulianti, S.Pd.</option>
+                            <option value="II.B|Jajang Rahmat, S.Pd.I|0856758660200022|NUPTK">Kelas II.B - Jajang Rahmat, S.Pd.I</option>
+                            <option value="III.|Suhemi, S.Hum.|9949757660300002|NUPTK">Kelas III - Suhemi, S.Hum.</option>
+                            <option value="IV.|Abdul Majid, S.Pd.I.|2045753656200013|NUPTK">Kelas IV - Abdul Majid, S.Pd.I.</option>
+                            <option value="V.A|Abdul Qosim Junaedi, S.Pd.|8463750652200012|NUPTK">Kelas V.A - Abdul Qosim Junaedi, S.Pd.</option>
+                            <option value="V.B|Siti Zubaidah, S.Pd.I.|20229885180001|PegID">Kelas V.B - Siti Zubaidah, S.Pd.I.</option>
+                            <option value="VI.A|Mulyadi, S.Pd.I.|5549752653110022|NUPTK">Kelas VI.A - Mulyadi, S.Pd.I.</option>
+                            <option value="VI.B|Sidik Irawan, S.Pd.|20229885192001|PegID">Kelas VI.B - Sidik Irawan, S.Pd.</option>
                         </select>
                     </div>
 
-                    <div class="pt-2 border-t border-slate-100 space-y-2">
-                        <div>
-                            <label class="block text-[10px] font-semibold uppercase text-slate-400">Kepala Madrasah (Bawah Kiri)</label>
-                            <input type="text" id="kepmad-nama" value="Kartini, S.Pd.I." oninput="updateSignaturePreview()" class="w-full mt-0.5 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <input type="text" id="kepmad-nip" value="197004182005012004" oninput="updateSignaturePreview()" placeholder="NIP Kepala Madrasah" class="w-full mt-1.5 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400">Kepala Madrasah (Bawah Kiri)</label>
+                        <input type="text" id="kepmad-nama" value="Kartini, S.Pd.I." oninput="updateSignaturePreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <select id="kepmad-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-1.5 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="NIP" selected>NIP</option>
+                                <option value="NUPTK">NUPTK</option>
+                                <option value="NPK">NPK</option>
+                                <option value="PegID">PegID</option>
+                            </select>
+                            <input type="text" id="kepmad-nip" value="197004182005012004" oninput="updateSignaturePreview()" placeholder="Nomor Identitas" class="col-span-3 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                     </div>
 
-                    <div class="pt-2 border-t border-slate-100 space-y-2">
-                        <div>
-                            <label class="block text-[10px] font-semibold uppercase text-slate-400">Guru Kelas (Bawah Kanan)</label>
-                            <input type="text" id="guru-nama" placeholder="Nama Guru Kelas" oninput="updateSignaturePreview()" class="w-full mt-0.5 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <input type="text" id="guru-nip" placeholder="NIP / NUPTK Guru Kelas" oninput="updateSignaturePreview()" class="w-full mt-1.5 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400">Guru Kelas (Bawah Kanan)</label>
+                        <input type="text" id="guru-nama" placeholder="Nama Guru Kelas" oninput="updateSignaturePreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <select id="guru-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-1.5 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="NIP">NIP</option>
+                                <option value="NUPTK" selected>NUPTK</option>
+                                <option value="NPK">NPK</option>
+                                <option value="PegID">PegID</option>
+                            </select>
+                            <input type="text" id="guru-nip" placeholder="Nomor Identitas" oninput="updateSignaturePreview()" class="col-span-3 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                     </div>
                 </div>
@@ -418,10 +449,11 @@
                     <div class="overflow-x-auto custom-scrollbar pb-4">
                         <div id="printable-area" class="paper-preview-sheet rounded-2xl p-5 sm:p-7 mx-auto w-full">
                             
-                            <!-- Kop Dokumen Leger -->
-                            <div class="text-center pb-2.5 mb-3 border-b-2 border-slate-800 print:pb-1.5 print:mb-2">
-                                <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[13px] leading-snug">LEGER NILAI RAPOR SISWA</h2>
-                                <p id="leger-subtitle" class="text-xs text-slate-600 mt-0.5 print:text-[9px] print:text-slate-800 font-medium">Tahun Pelajaran 2025/2026 • KKTP/KKM: 75</p>
+                            <!-- Kop Dokumen Leger Resmi -->
+                            <div class="text-center pb-2.5 mb-3 border-b-2 border-slate-800 print:pb-1.5 print:mb-1.5">
+                                <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
+                                <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
+                                <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
                             </div>
 
                             <!-- Tabel Leger Utama (Responsive & Auto-Fit 100% Kolom saat Print) -->
@@ -473,7 +505,7 @@
                                         <p class="leading-tight">&nbsp;</p>
                                         <div class="h-14 sm:h-16 print:h-9"></div>
                                         <p id="sig-guru-nama" class="font-bold underline underline-offset-2 leading-tight">..........................................</p>
-                                        <p id="sig-guru-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NIP/NUPTK. -</p>
+                                        <p id="sig-guru-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NUPTK. -</p>
                                     </div>
                                 </div>
                             </div>
@@ -754,8 +786,7 @@
 
             // Update judul UI
             document.getElementById('leger-title').textContent = docTitle;
-            const kkmVal = document.getElementById('kkm-input').value;
-            document.getElementById('leger-subtitle').textContent = docSubtitle ? `${docSubtitle} • KKTP/KKM: ${kkmVal}` : `Rekapitulasi Nilai & Analisis Persentase • KKTP/KKM: ${kkmVal}`;
+            updateHeaderSubtitle();
 
             // Tampilkan area hasil
             document.getElementById('empty-state').classList.add('hidden');
@@ -764,6 +795,20 @@
             updatePaperPreviewStyle();
             recalculateAll();
             showToast(`Berhasil memuat ${parsedStudents.length} siswa & ${allDetectedSubjects.length} kolom mata pelajaran!`, 'success');
+        }
+
+        function updateHeaderSubtitle() {
+            const schoolName = (document.getElementById('school-name-input').value || 'MADRASAH IBTIDAIYAH (MI) AL INAYAH').trim();
+            const academicYear = (document.getElementById('academic-year-input').value || '2026/2027').trim();
+            const semester = document.getElementById('semester-input').value || 'I (Ganjil)';
+            const kkmVal = document.getElementById('kkm-input').value || 75;
+
+            const schoolEl = document.getElementById('leger-school-name');
+            const subEl = document.getElementById('leger-subtitle');
+            if (schoolEl) schoolEl.textContent = schoolName;
+            if (subEl) {
+                subEl.textContent = `Tahun Ajaran ${academicYear} • Semester ${semester} • KKTP/KKM: ${kkmVal}`;
+            }
         }
 
         function toggleSubjectColumn(colIndex) {
@@ -836,18 +881,21 @@
 
         function updateSignaturePreview() {
             const kepmadNama = document.getElementById('kepmad-nama').value.trim() || 'Kartini, S.Pd.I.';
+            const kepmadIdType = document.getElementById('kepmad-id-type').value || 'NIP';
             const kepmadNip = document.getElementById('kepmad-nip').value.trim();
+
             const guruNama = document.getElementById('guru-nama').value.trim() || '..........................................';
+            const guruIdType = document.getElementById('guru-id-type').value || 'NUPTK';
             const guruNip = document.getElementById('guru-nip').value.trim();
             const presetVal = document.getElementById('wali-kelas-preset').value;
 
             document.getElementById('sig-kepmad-nama').textContent = kepmadNama;
-            document.getElementById('sig-kepmad-nip').textContent = kepmadNip ? `NIP. ${kepmadNip}` : 'NIP. -';
+            document.getElementById('sig-kepmad-nip').textContent = kepmadNip ? `${kepmadIdType}. ${kepmadNip}` : `${kepmadIdType}. -`;
 
             const kelasLabel = presetVal ? `Guru Kelas ${presetVal.split('|')[0]}` : 'Guru Kelas';
             document.getElementById('sig-guru-jabatan').textContent = kelasLabel;
             document.getElementById('sig-guru-nama').textContent = guruNama;
-            document.getElementById('sig-guru-nip').textContent = guruNip ? `NIP/NUPTK. ${guruNip}` : 'NIP/NUPTK. -';
+            document.getElementById('sig-guru-nip').textContent = guruNip ? `${guruIdType}. ${guruNip}` : `${guruIdType}. -`;
             document.getElementById('sig-tempat-tanggal').textContent = `Ciomas, ${formatTanggalIndonesia(new Date())}`;
         }
 
@@ -861,6 +909,9 @@
             if (parts.length >= 3) {
                 document.getElementById('guru-nama').value = parts[1];
                 document.getElementById('guru-nip').value = parts[2];
+                if (parts[3]) {
+                    document.getElementById('guru-id-type').value = parts[3];
+                }
             }
             updateSignaturePreview();
         }
@@ -991,10 +1042,7 @@
 
             const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
             const pctMethod = document.getElementById('pct-method').value;
-            const kkmEl = document.getElementById('leger-subtitle');
-            if (kkmEl) {
-                kkmEl.textContent = kkmEl.textContent.replace(/KKTP\/KKM:\s*\d+(\.\d+)?/, `KKTP/KKM: ${kkm}`);
-            }
+            updateHeaderSubtitle();
 
             // 1. Hitung total, rata-rata, persentase, dan predikat tiap siswa
             parsedStudents.forEach(st => {
@@ -1303,9 +1351,44 @@
 
         function printLeger() {
             updatePaperPreviewStyle();
+            updateHeaderSubtitle();
             updateSignaturePreview();
+
+            const printable = document.getElementById('printable-area');
+            const fitOnePage = document.getElementById('fit-one-page').checked;
+            const studentCount = parsedStudents.length;
+
+            // Hitung tinggi halaman cetak bersih (dalam pixel pada 96dpi) agar pas 1 halaman penuh jika siswa <= 42
+            if (printable && fitOnePage && studentCount <= 42) {
+                const size = document.getElementById('paper-size').value;
+                const orientation = document.getElementById('paper-orientation').value;
+                let pageHeightMm = 215; // default F4 landscape
+                if (size === 'A4') pageHeightMm = orientation === 'landscape' ? 210 : 297;
+                else if (size === 'Legal') pageHeightMm = orientation === 'landscape' ? 216 : 356;
+                else pageHeightMm = orientation === 'landscape' ? 215 : 330;
+
+                // Kurangi margin atas-bawah (10mm) lalu konversi mm ke px (1mm ≈ 3.7795px)
+                const availableHeightPx = (pageHeightMm - 12) * 3.7795;
+                const currentHeightPx = printable.scrollHeight;
+
+                if (currentHeightPx > availableHeightPx) {
+                    const scaleRatio = Math.max(0.62, availableHeightPx / currentHeightPx);
+                    printable.style.zoom = scaleRatio.toFixed(3);
+                } else {
+                    printable.style.zoom = '1';
+                }
+            } else if (printable) {
+                printable.style.zoom = '1';
+            }
+
             window.print();
         }
+
+        // Kembalikan skala pratinjau layar setelah dialog cetak ditutup
+        window.addEventListener('afterprint', function () {
+            const printable = document.getElementById('printable-area');
+            if (printable) printable.style.zoom = '1';
+        });
 
         // Event Listeners
         document.getElementById('excel-upload').addEventListener('change', function (e) {
