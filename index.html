@@ -97,7 +97,7 @@
                 table-layout: fixed !important;
             }
             #leger-table th, #leger-table td {
-                border: 1px solid #1e293b !important;
+                border: 0.5pt solid #64748b !important;
                 position: static !important;
                 padding-left: 1px !important;
                 padding-right: 1px !important;
@@ -401,74 +401,74 @@
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <div class="relative">
                                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="search-student" placeholder="Cari siswa..." class="pl-8 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 outline-none w-32 sm:w-36 bg-slate-50/50">
-                            </div>
-                            <button onclick="toggleChartsPanel()" id="btn-toggle-charts" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
-                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
-                                <span>Grafik</span>
-                            </button>
-                            <button onclick="printLeger()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition flex items-center gap-1.5">
-                                <i data-lucide="printer" class="w-4 h-4"></i>
-                                <span>Cetak Leger</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Info Kolom Terdeteksi (Bisa klik untuk mengaktifkan/nonaktifkan kolom bila ada kolom ekstra) -->
-                    <div id="detected-subjects-bar" class="bg-white px-4 py-2.5 rounded-xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="font-bold text-slate-600 mr-1">Kolom Mapel Aktif (<span id="detected-subj-count">0</span>):</span>
-                            <div id="detected-subj-pills" class="flex flex-wrap gap-1"></div>
-                        </div>
-                        <span class="text-[10px] text-slate-400 italic">Klik nama mapel untuk menampilkan/menyembunyikan kolom</span>
-                    </div>
-
-                    <!-- Panel Grafik Persentase (Dapat disembunyikan/ditampilkan) -->
-                    <div id="charts-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4 no-print">
-                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                            <h3 class="text-sm font-bold text-slate-800">Persentase Capaian & Ketuntasan per Mata Pelajaran</h3>
-                            <p class="text-[11px] text-slate-500 mb-3">Perbandingan rata-rata nilai dan persentase siswa yang mencapai KKM pada tiap mapel</p>
-                            <div class="h-56 w-full">
-                                <canvas id="subjectChart"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-sm font-bold text-slate-800">Distribusi Predikat</h3>
-                                <p class="text-[11px] text-slate-500 mb-3">Proporsi kategori nilai siswa</p>
-                                <div class="h-40 w-full flex items-center justify-center">
-                                    <canvas id="predicateChart"></canvas>
+                            <!-- Kop Dokumen Leger Resmi dengan Logo di Samping Kiri -->
+                            <div class="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-slate-700 print:pb-1.5 print:mb-1.5">
+                                <!-- Logo MI Al-Inayah (Kiri) -->
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 print:w-12 print:h-12 shrink-0 flex items-center justify-center">
+                                    <svg viewBox="0 0 220 230" class="w-full h-full drop-shadow-2xs" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MI Al-Inayah Bogor">
+                                        <!-- Segi Lima Luar & Dalam -->
+                                        <polygon points="110,8 212,82 173,218 47,218 8,82" fill="#8CC63F" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
+                                        <polygon points="110,16 203,85 167,211 53,211 17,85" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round"/>
+                                        <!-- Teks Melengkung Atas -->
+                                        <defs>
+                                            <path id="archTextPath" d="M 30,115 A 82,82 0 0,1 190,115" />
+                                        </defs>
+                                        <text font-family="Arial, sans-serif" font-size="11.2" font-weight="800" fill="#18181b" letter-spacing="0.4">
+                                            <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">YAYASAN PENDIDIKAN ISLAM INAYATUL AMANAH</textPath>
+                                        </text>
+                                        <!-- Bintang -->
+                                        <polygon points="110,48 113.5,58 124,58 115.5,64 118.5,74 110,68 101.5,74 104.5,64 96,58 106.5,58" fill="#18181b"/>
+                                        <!-- 5 Garis Horizontal Bertingkat -->
+                                        <line x1="82" y1="79" x2="138" y2="79" stroke="#18181b" stroke-width="2.2"/>
+                                        <line x1="77" y1="84" x2="143" y2="84" stroke="#18181b" stroke-width="2.2"/>
+                                        <line x1="72" y1="89" x2="148" y2="89" stroke="#18181b" stroke-width="2.2"/>
+                                        <line x1="67" y1="94" x2="153" y2="94" stroke="#18181b" stroke-width="2.2"/>
+                                        <line x1="62" y1="99" x2="158" y2="99" stroke="#18181b" stroke-width="2.2"/>
+                                        <!-- Kaligrafi Arab Al-Inayah -->
+                                        <text x="110" y="131" font-family="'Traditional Arabic', 'Amiri', serif" font-size="34" font-weight="bold" fill="#18181b" text-anchor="middle">العنايه</text>
+                                        <!-- Kitab Terbuka -->
+                                        <g fill="none" stroke="#18181b" stroke-width="2.4" stroke-linejoin="round">
+                                            <path d="M 62,143 Q 86,140 110,149 Q 134,140 158,143 L 164,178 Q 137,173 110,183 Q 83,173 56,178 Z"/>
+                                            <line x1="110" y1="149" x2="110" y2="183"/>
+                                            <path d="M 68,151 Q 87,149 104,155" stroke-width="1.6"/>
+                                            <path d="M 67,158 Q 87,156 104,162" stroke-width="1.6"/>
+                                            <path d="M 66,165 Q 87,163 104,169" stroke-width="1.6"/>
+                                            <path d="M 65,171 Q 87,169 104,175" stroke-width="1.6"/>
+                                            <path d="M 152,151 Q 133,149 116,155" stroke-width="1.6"/>
+                                            <path d="M 153,158 Q 133,156 116,162" stroke-width="1.6"/>
+                                            <path d="M 154,165 Q 133,163 116,169" stroke-width="1.6"/>
+                                            <path d="M 155,171 Q 133,169 116,175" stroke-width="1.6"/>
+                                        </g>
+                                        <!-- Teks MI BOGOR -->
+                                        <text x="110" y="196" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">MI</text>
+                                        <text x="110" y="209" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">BOGOR</text>
+                                    </svg>
                                 </div>
-                            </div>
-                            <div id="predicate-legend" class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-slate-100 text-[11px]"></div>
-                        </div>
-                    </div>
 
-                    <!-- DOKUMEN LEMBAR KERTAS LEGER (Area Cetak Utama) -->
-                    <div class="overflow-x-auto custom-scrollbar pb-4">
-                        <div id="printable-area" class="paper-preview-sheet rounded-2xl p-5 sm:p-7 mx-auto w-full">
-                            
-                            <!-- Kop Dokumen Leger Resmi -->
-                            <div class="text-center pb-2.5 mb-3 border-b-2 border-slate-800 print:pb-1.5 print:mb-1.5">
-                                <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
-                                <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
-                                <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
+                                <!-- Teks Kop Tengah -->
+                                <div class="flex-1 text-center">
+                                    <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
+                                    <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
+                                    <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
+                                </div>
+
+                                <!-- Penyeimbang Kanan agar judul tetap tepat di tengah -->
+                                <div class="w-14 sm:w-16 print:w-12 shrink-0 hidden sm:block print:block"></div>
                             </div>
 
-                            <!-- Tabel Leger Utama (Responsive & Auto-Fit 100% Kolom saat Print) -->
+                            <!-- Tabel Leger Utama (Garis tipis halus & Auto-Fit 100% Kolom saat Print) -->
                             <div class="table-wrapper w-full">
-                                <table id="leger-table" class="w-full text-left border-collapse border border-slate-400">
+                                <table id="leger-table" class="w-full text-left border-collapse border border-slate-300">
                                     <colgroup id="table-colgroup"></colgroup>
                                     <thead>
-                                        <tr id="table-header-row" class="bg-slate-100 text-slate-900 text-[10px] font-bold uppercase border-b border-slate-400">
+                                        <tr id="table-header-row" class="bg-slate-100 text-slate-900 text-[10px] font-bold uppercase border-b border-slate-300">
                                             <!-- Header dinamis -->
                                         </tr>
                                     </thead>
-                                    <tbody id="table-body" class="divide-y divide-slate-300 text-[10.5px] text-slate-800">
+                                    <tbody id="table-body" class="divide-y divide-slate-200 text-[10.5px] text-slate-800">
                                         <!-- Baris siswa dinamis -->
                                     </tbody>
-                                    <tfoot id="table-footer" class="bg-slate-100/90 font-bold text-[10.5px] text-slate-900 border-t-2 border-slate-500">
+                                    <tfoot id="table-footer" class="bg-slate-100/90 font-bold text-[10.5px] text-slate-900 border-t border-slate-400">
                                         <!-- Footer ringkasan statistik & persentase per mapel -->
                                     </tfoot>
                                 </table>
@@ -1148,25 +1148,25 @@
             // Header Tabel
             const headerRow = document.getElementById('table-header-row');
             let thHtml = `
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center">No</th>
-                <th class="border border-slate-400 px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center">L/P</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center">No</th>
+                <th class="border border-slate-300 px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center">L/P</th>
             `;
             subjectColumns.forEach(subj => {
-                thHtml += `<th class="border border-slate-400 px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
+                thHtml += `<th class="border border-slate-300 px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
             });
             thHtml += `
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center bg-slate-200/70">Jml</th>
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center bg-slate-200/70">Rata</th>
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center bg-emerald-100/80 text-emerald-950">% Nilai</th>
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center bg-slate-200/70">Pred</th>
-                <th class="border border-slate-400 px-0.5 ${cellPy} text-center bg-amber-100/80 text-amber-950">Rank</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Jml</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Rata</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-emerald-100/80 text-emerald-950">% Nilai</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Pred</th>
+                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-amber-100/80 text-amber-950">Rank</th>
             `;
             headerRow.innerHTML = thHtml;
 
             // Body Tabel
             const tbody = document.getElementById('table-body');
-            tbody.className = `divide-y divide-slate-300 ${textSizeClass} text-slate-800`;
+            tbody.className = `divide-y divide-slate-200 ${textSizeClass} text-slate-800`;
             let bodyHtml = '';
 
             filteredStudents.forEach((st, idx) => {
@@ -1176,21 +1176,21 @@
                     : '';
 
                 let rowHtml = `<tr class="${rowBg} hover:bg-emerald-50/40">
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center font-medium">${st.no}</td>
-                    <td class="border border-slate-400 px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-medium">${st.no}</td>
+                    <td class="border border-slate-300 px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
                         <span class="block truncate">${st.nama}</span>${nisSub}
                     </td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center">${st.jk}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${st.jk}</td>
                 `;
 
                 subjectColumns.forEach(subj => {
                     const val = st.scores[subj.colIndex];
                     if (val === null || isNaN(val)) {
-                        rowHtml += `<td class="border border-slate-400 px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
+                        rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
                     } else {
                         const isBelow = val < kkm;
                         const cellCls = isBelow ? 'text-rose-600 font-bold bg-rose-50/70' : 'text-slate-800';
-                        rowHtml += `<td class="border border-slate-400 px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
+                        rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
                     }
                 });
 
@@ -1202,11 +1202,11 @@
                 const rankCls = st.rank <= 3 ? 'bg-amber-50 font-extrabold text-amber-800' : 'font-semibold';
 
                 rowHtml += `
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center font-bold bg-slate-50">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center font-semibold bg-slate-50">${st.avg.toFixed(1)}</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center font-bold text-emerald-800 bg-emerald-50/50">${st.percentage.toFixed(1)}%</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center ${rankCls}">${st.rank}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-bold bg-slate-50">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-semibold bg-slate-50">${st.avg.toFixed(1)}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-bold text-emerald-800 bg-emerald-50/50">${st.percentage.toFixed(1)}%</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center ${rankCls}">${st.rank}</td>
                 </tr>`;
                 bodyHtml += rowHtml;
             });
@@ -1235,17 +1235,17 @@
 
             let footerHtml = `
                 <tr class="bg-slate-100">
-                    <td colspan="3" class="border border-slate-400 px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
-                    ${subjStats.map(s => `<td class="border border-slate-400 px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
-                    <td class="border border-slate-400 px-0.5 ${cellPy} text-center text-emerald-800">${overallPct.toFixed(1)}%</td>
-                    <td colspan="2" class="border border-slate-400 px-0.5 ${cellPy} text-center">-</td>
+                    <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
+                    ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
+                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center text-emerald-800">${overallPct.toFixed(1)}%</td>
+                    <td colspan="2" class="border border-slate-300 px-0.5 ${cellPy} text-center">-</td>
                 </tr>
                 <tr class="bg-emerald-50/80 text-emerald-950">
-                    <td colspan="3" class="border border-slate-400 px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
-                    ${subjStats.map(s => `<td class="border border-slate-400 px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
-                    <td colspan="5" class="border border-slate-400 px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
+                    <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
+                    ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
+                    <td colspan="5" class="border border-slate-300 px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
                 </tr>
             `;
             tfoot.innerHTML = footerHtml;
