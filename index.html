@@ -61,19 +61,26 @@
                 padding: 0 !important;
                 width: 100% !important;
                 height: auto !important;
+                overflow: visible !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            body * {
-                visibility: hidden;
+            /* Sembunyikan elemen non-cetak tanpa mengganggu tata letak arus dokumen normal */
+            .no-print, header, footer, aside, #toast-container, #empty-state, #detected-subjects-bar, #charts-panel {
+                display: none !important;
             }
-            #printable-area, #printable-area * {
-                visibility: visible;
+            main, main > div, section, #result-section, #printable-scroll-container {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
             }
             #printable-area {
-                position: absolute !important;
-                left: 0 !important;
-                top: 0 !important;
+                position: static !important;
+                display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 padding: 0 !important;
@@ -81,26 +88,42 @@
                 border: none !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
-            }
-            .no-print {
-                display: none !important;
+                background: #ffffff !important;
             }
             .table-wrapper {
+                display: block !important;
                 overflow: visible !important;
                 width: 100% !important;
                 max-width: 100% !important;
             }
             #leger-table {
+                display: table !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 border-collapse: collapse !important;
                 table-layout: fixed !important;
             }
+            #leger-table thead {
+                display: table-header-group !important;
+            }
+            #leger-table tbody {
+                display: table-row-group !important;
+            }
+            #leger-table tfoot {
+                display: table-footer-group !important;
+            }
+            #leger-table tr {
+                display: table-row !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
             #leger-table th, #leger-table td {
+                display: table-cell !important;
                 border: 0.5pt solid #64748b !important;
                 position: static !important;
                 padding-left: 1px !important;
                 padding-right: 1px !important;
+                color: #0f172a !important;
             }
             #leger-table th {
                 white-space: normal !important;
@@ -120,18 +143,9 @@
                 text-overflow: ellipsis !important;
             }
             #signature-block {
+                display: grid !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
-            }
-            tr {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-            thead {
-                display: table-header-group;
-            }
-            tfoot {
-                display: table-footer-group;
             }
         }
         /* Custom Scrollbar halus */
@@ -260,11 +274,11 @@
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Logo Madrasah (2.png)</label>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Logo Madrasah</label>
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="document.getElementById('logo-upload').click()" class="flex-1 px-2.5 py-1.5 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-400 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
                                 <i data-lucide="image" class="w-3.5 h-3.5 text-emerald-600"></i>
-                                <span id="logo-file-label">Ganti File Logo (2.png)</span>
+                                <span id="logo-file-label">Ganti File Logo</span>
                             </button>
                             <button type="button" id="btn-reset-logo" onclick="resetDefaultLogo()" class="hidden px-2 py-1.5 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg text-[11px] font-semibold hover:bg-rose-100" title="Kembalikan Logo Bawaan">Reset</button>
                             <input type="file" id="logo-upload" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
@@ -455,14 +469,14 @@
                     </div>
 
                     <!-- DOKUMEN LEMBAR KERTAS LEGER (Area Cetak Utama) -->
-                    <div class="overflow-x-auto custom-scrollbar pb-4">
+                    <div id="printable-scroll-container" class="overflow-x-auto custom-scrollbar pb-4">
                         <div id="printable-area" class="paper-preview-sheet rounded-2xl p-5 sm:p-6 mx-auto w-full">
                             
-                            <!-- Kop Dokumen Leger Resmi dengan Logo 2.png di Samping Kiri -->
+                            <!-- Kop Dokumen Leger Resmi dengan Logo MI Al-Inayah Full Colour di Samping Kiri -->
                             <div class="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-slate-700 print:pb-1.5 print:mb-1.5">
-                                <!-- Logo MI Al-Inayah (2.png) -->
+                                <!-- Logo MI Al-Inayah Full Colour -->
                                 <div class="w-14 h-14 sm:w-16 sm:h-16 print:w-12 print:h-12 shrink-0 flex items-center justify-center">
-                                    <img id="school-logo-img" src="./2.png" alt="Logo MI Al-Inayah" class="w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
+                                    <img id="school-logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADDgAAAtOCAYAAAB94BP/AAAACXBIWXMAAC4jAAAuIwF4pT92AAAKTWlDQ1BQaG90b3Nob3AgSUNDIHByb2ZpbGUAAHjanVN3WJP3Fj7f92UPVkLY8LGXbIEAIiOsCMgQWaIQkgBhhBASQMWFiApWFBURnEhVxILVCkidiOKgKLhnQYqIWotVXDjuH9yntX167+3t+9f7vOec5/zOec8PgBESJpHmomoAOVKFPDrYH49PSMTJvYACFUjgBCAQ5svCZwXFAADwA3l4fnSwP/wBr28AAgBw1S4kEsfh/4O6UCZXACCRAOAiEucLAZBSAMguVMgUAMgYALBTs2QKAJQAAGx5fEIiAKoNAOz0ST4FANipk9wXANiiHKkIAI0BAJkoRyQCQLsAYFWBUiwCwMIAoKxAIi4EwK4BgFm2MkcCgL0FAHaOWJAPQGAAgJlCLMwAIDgCAEMeE80DIEwDoDDSv+CpX3CFuEgBAMDLlc2XS9IzFLiV0Bp38vDg4iHiwmyxQmEXKRBmCeQinJebIxNI5wNMzgwAABr50cH+OD+Q5+bk4eZm52zv9MWi/mvwbyI+IfHf/ryMAgQAEE7P79pf5eXWA3DHAbB1v2upWwDaVgBo3/ldM9sJoFoK0Hr5i3k4/EAenqFQyDwdHAoLC+0lYqG9MOOLPv8z4W/gi372/EAe/tt68ABxmkCZrcCjg/1xYW52rlKO58sEQjFu9+cj/seFf/2OKdHiNLFcLBWK8ViJuFAiTcd5uVKRRCHJleIS6X8y8R+W/QmTdw0ArIZPwE62B7XLbMB+7gECiw5Y0nYAQH7zLYwaC5EAEGc0Mnn3AACTv/mPQCsBAM2XpOMAALzoGFyolBdMxggAAESggSqwQQcMwRSswA6cwR28wBcCYQZEQAwkwDwQQgbkgBwKoRiWQRlUwDrYBLWwAxqgEZrhELTBMTgN5+ASXIHrcBcGYBiewhi8hgkEQcgIE2EhOogRYo7YIs4IF5mOBCJhSDSSgKQg6YgUUSLFyHKkAqlCapFdSCPyLXIUOY1cQPqQ28ggMor8irxHMZSBslED1AJ1QLmoHxqKxqBz0XQ0D12AlqJr0Rq0Hj2AtqKn0UvodXQAfYqOY4DRMQ5mjNlhXIyHRWCJWBomxxZj5Vg1Vo81Yx1YN3YVG8CeYe8IJAKLgBPsCF6EEMJsgpCQR1hMWEOoJewjtBK6CFcJg4Qxwicik6hPtCV6EvnEeGI6sZBYRqwm7iEeIZ4lXicOE1+TSCQOyZLkTgohJZAySQtJa0jbSC2kU6Q+0hBpnEwm65Btyd7kCLKArCCXkbeQD5BPkvvJw+S3FDrFiOJMCaIkUqSUEko1ZT/lBKWfMkKZoKpRzame1AiqiDqfWkltoHZQL1OHqRM0dZolzZsWQ8ukLaPV0JppZ2n3aC/pdLoJ3YMeRZfQl9Jr6Afp5+mD9HcMDYYNg8dIYigZaxl7GacYtxkvmUymBdOXmchUMNcyG5lnmA+Yb1VYKvYqfBWRyhKVOpVWlX6V56pUVXNVP9V5qgtUq1UPq15WfaZGVbNQ46kJ1Bar1akdVbupNq7OUndSj1DPUV+jvl/9gvpjDbKGhUaghkijVGO3xhmNIRbGMmXxWELWclYD6yxrmE1iW7L57Ex2Bfsbdi97TFNDc6pmrGaRZp3mcc0BDsax4PA52ZxKziHODc57LQMtPy2x1mqtZq1+rTfaetq+2mLtcu0W7eva73VwnUCdLJ31Om0693UJuja6UbqFutt1z+o+02PreekJ9cr1Dund0Uf1bfSj9Rfq79bv0R83MDQINpAZbDE4Y/DMkGPoa5hpuNHwhOGoEctoupHEaKPRSaMnuCbuh2fjNXgXPmasbxxirDTeZdxrPGFiaTLbpMSkxeS+Kc2Ua5pmutG003TMzMgs3KzYrMnsjjnVnGueYb7ZvNv8jYWlRZzFSos2i8eW2pZ8ywWWTZb3rJhWPlZ5VvVW16xJ1lzrLOtt1ldsUBtXmwybOpvLtqitm63Edptt3xTiFI8p0in1U27aMez87ArsmuwG7Tn2YfYl9m32zx3MHBId1jt0O3xydHXMdmxwvOuk4TTDqcSpw+lXZxtnoXOd8zUXpkuQyxKXdpcXU22niqdun3rLleUa7rrStdP1o5u7m9yt2W3U3cw9xX2r+00umxvJXcM970H08PdY4nHM452nm6fC85DnL152Xlle+70eT7OcJp7WMG3I28Rb4L3Le2A6Pj1l+s7pAz7GPgKfep+Hvqa+It89viN+1n6Zfgf8nvs7+sv9j/i/4XnyFvFOBWABwQHlAb2BGoGzA2sDHwSZBKUHNQWNBbsGLww+FUIMCQ1ZH3KTb8AX8hv5YzPcZyya0RXKCJ0VWhv6MMwmTB7WEY6GzwjfEH5vpvlM6cy2CIjgR2yIuB9pGZkX+X0UKSoyqi7qUbRTdHF09yzWrORZ+2e9jvGPqYy5O9tqtnJ2Z6xqbFJsY+ybuIC4qriBeIf4RfGXEnQTJAntieTE2MQ9ieNzAudsmjOc5JpUlnRjruXcorkX5unOy553PFk1WZB8OIWYEpeyP+WDIEJQLxhP5aduTR0T8oSbhU9FvqKNolGxt7hKPJLmnVaV9jjdO31D+miGT0Z1xjMJT1IreZEZkrkj801WRNberM/ZcdktOZSclJyjUg1plrQr1zC3KLdPZisrkw3keeZtyhuTh8r35CP5c/PbFWyFTNGjtFKuUA4WTC+oK3hbGFt4uEi9SFrUM99m/ur5IwuCFny9kLBQuLCz2Lh4WfHgIr9FuxYji1MXdy4xXVK6ZHhp8NJ9y2jLspb9UOJYUlXyannc8o5Sg9KlpUMrglc0lamUycturvRauWMVYZVkVe9ql9VbVn8qF5VfrHCsqK74sEa45uJXTl/VfPV5bdra3kq3yu3rSOuk626s91m/r0q9akHV0IbwDa0b8Y3lG19tSt50oXpq9Y7NtM3KzQM1YTXtW8y2rNvyoTaj9nqdf13LVv2tq7e+2Sba1r/dd3vzDoMdFTve75TsvLUreFdrvUV99W7S7oLdjxpiG7q/5n7duEd3T8Wej3ulewf2Re/ranRvbNyvv7+yCW1SNo0eSDpw5ZuAb9qb7Zp3tXBaKg7CQeXBJ9+mfHvjUOihzsPcw83fmX+39QjrSHkr0jq/dawto22gPaG97+iMo50dXh1Hvrf/fu8x42N1xzWPV56gnSg98fnkgpPjp2Snnp1OPz3Umdx590z8mWtdUV29Z0PPnj8XdO5Mt1/3yfPe549d8Lxw9CL3Ytslt0utPa49R35w/eFIr1tv62X3y+1XPK509E3rO9Hv03/6asDVc9f41y5dn3m978bsG7duJt0cuCW69fh29u0XdwruTNxdeo94r/y+2v3qB/oP6n+0/rFlwG3g+GDAYM/DWQ/vDgmHnv6U/9OH4dJHzEfVI0YjjY+dHx8bDRq98mTOk+GnsqcTz8p+Vv9563Or59/94vtLz1j82PAL+YvPv655qfNy76uprzrHI8cfvM55PfGm/K3O233vuO+638e9H5ko/ED+UPPR+mPHp9BP9z7nfP78L/eE8/sl0p8zAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAM7O4SURBVHja7P17rG39ftf3vb+/3xjzPtdca+29n/085znHF8BxsJ3WNphbEVDbQLgEqkbQNMFGUUKAJmpLI9HQtGrzR9S0UtSmlFSqqjZp+SdRq6pIRErTEJqEkooSQqJAG5tjn+fZ13Wd99sYv9+3f/zGXGvvwwEb28f7XD4v+znrNucYv/Ebc61j+fl+5sfcHRERERERERERERERERERERERERERERERkQ/JFHAQEREREREREREREREREREREREREREREZEPTQEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBAREREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERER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" alt="Logo MI Al-Inayah" class="w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
                                     <svg id="school-logo-fallback" viewBox="0 0 220 230" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MI Al-Inayah Bogor">
                                         <polygon points="110,8 212,82 173,218 47,218 8,82" fill="#8CC63F" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
                                         <polygon points="110,16 203,85 167,211 53,211 17,85" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round"/>
@@ -496,18 +510,7 @@
                                     </svg>
                                 </div>
 
-                                <!-- Teks Kop Tengah -->
-                                <div class="flex-1 text-center">
-                                    <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
-                                    <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
-                                    <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
-                                </div>
-
-                                <!-- Penyeimbang Kanan agar judul tetap tepat di tengah -->
-                                <div class="w-16 sm:w-20 print:w-14 shrink-0 hidden sm:block print:block"></div>
-                            </div>
-
-                                <!-- Teks Kop Tengah -->
+                                <!-- Teks Kop Tengah (Tunggal, tidak double) -->
                                 <div class="flex-1 text-center">
                                     <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
                                     <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
@@ -519,7 +522,7 @@
                             </div>
 
                             <!-- Tabel Leger Utama (Garis tipis halus & Auto-Fit 100% Kolom saat Print) -->
-                            <div class="table-wrapper w-full">
+                            <div class="table-wrapper overflow-x-auto custom-scrollbar">
                                 <table id="leger-table" class="w-full text-left border-collapse border border-slate-300">
                                     <colgroup id="table-colgroup"></colgroup>
                                     <thead>
@@ -527,7 +530,7 @@
                                             <!-- Header dinamis -->
                                         </tr>
                                     </thead>
-                                    <tbody id="table-body" class="divide-y divide-slate-200 text-[10.5px] text-slate-800">
+                                    <tbody id="table-body" class="divide-y divide-slate-300 text-[10.5px] text-slate-800">
                                         <!-- Baris siswa dinamis -->
                                     </tbody>
                                     <tfoot id="table-footer" class="bg-slate-100/90 font-bold text-[10.5px] text-slate-900 border-t border-slate-400">
@@ -582,10 +585,57 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500 no-print mt-auto">
-        Generator Leger Nilai Rapor & Analisis Persentase Otomatis • Mendukung Format Excel (.xlsx / .xls)
+        Generator Leger Nilai Rapor & Analisis Persentase Otomatis • Madrasah Ibtidaiyah (MI) Al Inayah
     </footer>
 
     <script>
+        // Penanganan Logo Madrasah (2.png & cadangan vektor / unggahan lokal)
+        function handleLogoLoadError(imgEl) {
+            if (!imgEl) return;
+            imgEl.classList.add('hidden');
+            const fallbackSvg = document.getElementById('school-logo-fallback');
+            if (fallbackSvg) fallbackSvg.classList.remove('hidden');
+        }
+
+        function handleLogoUpload(inputEl) {
+            if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+            const file = inputEl.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const imgEl = document.getElementById('school-logo-img');
+                const fallbackSvg = document.getElementById('school-logo-fallback');
+                const labelEl = document.getElementById('logo-file-label');
+                const resetBtn = document.getElementById('btn-reset-logo');
+
+                if (imgEl) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                }
+                if (fallbackSvg) fallbackSvg.classList.add('hidden');
+                if (labelEl) labelEl.textContent = file.name;
+                if (resetBtn) resetBtn.classList.remove('hidden');
+                showToast('Logo madrasah berhasil dipasang!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetDefaultLogo() {
+            const imgEl = document.getElementById('school-logo-img');
+            const fallbackSvg = document.getElementById('school-logo-fallback');
+            const labelEl = document.getElementById('logo-file-label');
+            const resetBtn = document.getElementById('btn-reset-logo');
+            const uploadInput = document.getElementById('logo-upload');
+
+            if (uploadInput) uploadInput.value = '';
+            if (labelEl) labelEl.textContent = 'Ganti File Logo';
+            if (resetBtn) resetBtn.classList.add('hidden');
+            if (fallbackSvg) fallbackSvg.classList.add('hidden');
+            if (imgEl) {
+                imgEl.classList.remove('hidden');
+                imgEl.src = 'data:image/png;base64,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0p8zAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAM7O4SURBVHja7P17rG39ftf3vb+/3xjzPtdca+29n/085znHF8BxsJ3WNphbEVDbQLgEqkbQNMFGUUKAJmpLI9HQtGrzR9S0UtSmlFSqqjZp+SdRq6pIRErTEJqEkooSQqJAG5tjn+fZ13Wd99sYv9+3f/zGXGvvwwEb28f7XD4v+znrNucYv/Ebc61j+fl+5sfcHRERERERERERERERERERERERERERERERkQ/JFHAQEREREREREREREREREREREREREREREZEPTQEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERGRb0mvX79mNBpwOBxo25aLiwvcnbbN7HY7zODsbMrhcMDdsRgIZpDhuG/Y7DcslwuePn3KcDgEYLvdMhyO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';
+            }
+        }
+
         // Inisialisasi ikon Lucide dengan pengecekan aman
         function initSafeIcons() {
             if (typeof lucide !== 'undefined' && lucide && typeof lucide.createIcons === 'function') {
@@ -612,7 +662,7 @@
         }
         initSafeIcons();
 
-        // Kamus Singkatan Nama Mata Pelajaran yang ringkas dan jelas untuk tabel cetak
+        // Kamus Singkatan Nama Mata Pelajaran
         const SUBJECT_ALIASES = {
             'pendidikan agama islam dan budi pekerti': 'PAI',
             'pendidikan agama dan budi pekerti': 'PAI',
@@ -647,7 +697,96 @@
             'tahfidz': 'TFZ'
         };
 
-        // Parser cerdas untuk membaca format Excel Leger (termasuk header bertingkat 2-3 baris & seluruh kolom mapel)
+        // State global aplikasi
+        let currentWorkbook = null;
+        let parsedStudents = [];
+        let subjectColumns = [];
+        let subjectChartInstance = null;
+        let predicateChartInstance = null;
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-white border-amber-600',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function updateHeaderSubtitle() {
+            const schoolNameEl = document.getElementById('school-name-input');
+            const academicYearEl = document.getElementById('academic-year-input');
+            const semesterEl = document.getElementById('semester-input');
+            const kkmEl = document.getElementById('kkm-input');
+
+            const schoolName = (schoolNameEl ? schoolNameEl.value.trim() : '') || 'MADRASAH IBTIDAIYAH (MI) AL INAYAH';
+            const academicYear = (academicYearEl ? academicYearEl.value.trim() : '') || '2026/2027';
+            const semester = semesterEl ? semesterEl.value : 'I (Ganjil)';
+            const kkmVal = kkmEl ? kkmEl.value : '75';
+
+            const legerSchoolEl = document.getElementById('leger-school-name');
+            const legerSubEl = document.getElementById('leger-subtitle');
+            if (legerSchoolEl) legerSchoolEl.textContent = schoolName;
+            if (legerSubEl) legerSubEl.textContent = `Tahun Ajaran ${academicYear} • Semester ${semester} • KKTP/KKM: ${kkmVal}`;
+        }
+
+        function getShortSubjectName(fullName) {
+            const clean = String(fullName || '').trim();
+            const lower = clean.toLowerCase().replace(/[^a-z0-9\s\-']/g, '').trim();
+            if (SUBJECT_ALIASES[lower]) return SUBJECT_ALIASES[lower];
+            if (clean.length <= 7) return clean.toUpperCase();
+            const words = clean.split(/[\s\-_/]+/).filter(Boolean);
+            if (words.length >= 2) {
+                return words.map(w => w[0].toUpperCase()).join('').slice(0, 6);
+            }
+            return clean.slice(0, 6).toUpperCase();
+        }
+
+        function getPredikat(avg, kkm) {
+            if (avg >= 90) return 'A';
+            if (avg >= 80) return 'B';
+            if (avg >= kkm) return 'C';
+            return 'D';
+        }
+
+        function renderSubjectPills() {
+            const subjCountEl = document.getElementById('detected-subj-count');
+            const subjPillsEl = document.getElementById('detected-subj-pills');
+            if (!subjCountEl || !subjPillsEl) return;
+
+            const activeList = subjectColumns.filter(s => s.active !== false);
+            subjCountEl.textContent = activeList.length;
+            subjPillsEl.innerHTML = subjectColumns.map((s, i) => {
+                const isActive = s.active !== false;
+                const cls = isActive
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-slate-100 text-slate-400 border-slate-200 line-through hover:bg-slate-200';
+                return `<button type="button" onclick="toggleSubjectColumn(${i})" class="px-2 py-0.5 border rounded-md font-medium transition cursor-pointer" title="Klik untuk tampil/sembunyikan: ${s.fullName}">${i + 1}. ${s.shortName}</button>`.replace('class="', `class="${cls} `);
+            }).join('');
+        }
+
+        function toggleSubjectColumn(idx) {
+            if (!subjectColumns[idx]) return;
+            const currentlyActive = subjectColumns.filter(s => s.active !== false).length;
+            if (subjectColumns[idx].active !== false && currentlyActive <= 1) {
+                showToast('Minimal harus ada 1 kolom mata pelajaran aktif.', 'warning');
+                return;
+            }
+            subjectColumns[idx].active = subjectColumns[idx].active === false ? true : false;
+            renderSubjectPills();
+            recalculateAll();
+        }
+
         function parseSheetData(sheet, titleFallback) {
             const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
             if (!rawRows || rawRows.length < 3) {
@@ -655,26 +794,17 @@
                 return;
             }
 
-            // 1. Deteksi baris judul dokumen
             let docTitle = titleFallback;
-            let docSubtitle = '';
-            for (let r = 0; r < Math.min(6, rawRows.length); r++) {
+            for (let r = 0; r < Math.min(5, rawRows.length); r++) {
                 const rowText = rawRows[r].filter(c => String(c).trim() !== '').join(' ').trim();
                 if (rowText && (rowText.toUpperCase().includes('LEGER') || rowText.toUpperCase().includes('LEGGER') || rowText.toUpperCase().includes('DAFTAR NILAI'))) {
                     docTitle = rowText;
-                    if (rawRows[r + 1]) {
-                        const nextText = rawRows[r + 1].filter(c => String(c).trim() !== '').join(' • ').trim();
-                        if (nextText && !nextText.toUpperCase().includes('NAMA')) {
-                            docSubtitle = nextText;
-                        }
-                    }
                     break;
                 }
             }
 
-            // 2. Deteksi baris header utama (yang memuat "NAMA")
             let headerRowIdx = -1;
-            for (let r = 0; r < Math.min(18, rawRows.length); r++) {
+            for (let r = 0; r < Math.min(15, rawRows.length); r++) {
                 const rowUpper = rawRows[r].map(c => String(c).toUpperCase().trim());
                 if (rowUpper.some(c => c === 'NAMA' || c === 'NAMA SISWA' || c === 'NAMA PESERTA DIDIK' || c.includes('NAMA LENGKAP'))) {
                     headerRowIdx = r;
@@ -687,63 +817,51 @@
                 return;
             }
 
-            // Hitung batas kolom maksimal dari seluruh baris sheet (menggunakan !ref jika ada + scan baris)
+            let subHeaderRowIdx = -1;
+            const nextRow = rawRows[headerRowIdx + 1] || [];
+            const nextRowNonEmpty = nextRow.filter(c => String(c).trim() !== '');
+            const isFirstDataRow = nextRow.some((c, idx) => idx <= 1 && !isNaN(parseInt(c)) && parseInt(c) === 1);
+            if (!isFirstDataRow && nextRowNonEmpty.length >= 2) {
+                subHeaderRowIdx = headerRowIdx + 1;
+            }
+
             let maxCols = 0;
             if (sheet['!ref']) {
                 const range = XLSX.utils.decode_range(sheet['!ref']);
                 maxCols = range.e.c + 1;
             }
-            for (let r = headerRowIdx; r < rawRows.length; r++) {
+            for (let r = headerRowIdx; r < Math.min(rawRows.length, headerRowIdx + 20); r++) {
                 if (rawRows[r] && rawRows[r].length > maxCols) {
                     maxCols = rawRows[r].length;
                 }
             }
 
-            // Deteksi batas baris data pertama (baris siswa pertama) untuk mendukung header bertingkat 2 atau 3 baris
-            let dataStartIdx = headerRowIdx + 1;
-            for (let r = headerRowIdx + 1; r < Math.min(rawRows.length, headerRowIdx + 5); r++) {
-                const row = rawRows[r] || [];
-                const firstTwoNumeric = row.slice(0, 3).some(c => /^\d+$/.test(String(c).trim()) && parseInt(String(c).trim(), 10) === 1);
-                const numericScoresCount = row.filter(c => {
-                    const n = parseFloat(String(c).replace(',', '.'));
-                    return !isNaN(n) && n >= 0 && n <= 100 && String(c).trim() !== '';
-                }).length;
-                if (firstTwoNumeric || numericScoresCount >= 3) {
-                    dataStartIdx = r;
-                    break;
-                }
-            }
-
-            // Gabungkan seluruh baris header antara headerRowIdx hingga dataStartIdx - 1
             const combinedHeaders = [];
             for (let c = 0; c < maxCols; c++) {
-                const parts = [];
-                for (let r = headerRowIdx; r < dataStartIdx; r++) {
-                    const val = String((rawRows[r] && rawRows[r][c]) || '').replace(/\s+/g, ' ').trim();
-                    if (val && !parts.some(p => p.toUpperCase() === val.toUpperCase())) {
-                        parts.push(val);
-                    }
+                const topVal = String(rawRows[headerRowIdx][c] || '').replace(/\s+/g, ' ').trim();
+                const subVal = subHeaderRowIdx !== -1 ? String(rawRows[subHeaderRowIdx][c] || '').replace(/\s+/g, ' ').trim() : '';
+                if (subVal && subVal.toUpperCase() !== topVal.toUpperCase()) {
+                    combinedHeaders.push(subVal);
+                } else {
+                    combinedHeaders.push(topVal);
                 }
-                // Ambil label paling spesifik (baris terbawah dari header bertingkat)
-                combinedHeaders.push(parts.length > 0 ? parts[parts.length - 1] : '');
             }
 
-            // Identifikasi indeks kolom identitas & kolom ringkasan bawaan Excel
             let colNo = -1, colNis = -1, colNama = -1, colJk = -1;
             const excludedCols = new Set();
 
             combinedHeaders.forEach((h, idx) => {
                 const u = h.toUpperCase();
-                if (u === 'NO' || u === 'NO.' || u === 'NOMOR' || u === 'URUT') { colNo = idx; excludedCols.add(idx); }
+                if (u === 'NO' || u === 'NO.' || u === 'NOMOR') { colNo = idx; excludedCols.add(idx); }
                 else if (u.includes('NIS') || u.includes('NISN')) { colNis = idx; excludedCols.add(idx); }
                 else if (u === 'NAMA' || u.includes('NAMA SISWA') || u.includes('NAMA PESERTA') || u.includes('NAMA LENGKAP')) { colNama = idx; excludedCols.add(idx); }
-                else if (u === 'JK' || u === 'L/P' || u.includes('JENIS KELAMIN') || u === 'KELAMIN') { colJk = idx; excludedCols.add(idx); }
+                else if (u === 'JK' || u === 'L/P' || u.includes('JENIS KELAMIN')) { colJk = idx; excludedCols.add(idx); }
                 else if (
-                    u === 'JUMLAH' || u === 'JML' || u === 'TOTAL' || u === 'TOTAL NILAI' || u === 'JUMLAH NILAI' ||
+                    u === 'JUMLAH' || u === 'JML' || u === 'TOTAL' || u === 'TOTAL NILAI' ||
                     u.includes('RATA') || u === 'RERATA' || u === 'AVERAGE' ||
-                    u.includes('PERINGKAT') || u === 'RANK' || u === 'RANKING' || u === 'JUARA' ||
+                    u.includes('PERINGKAT') || u.includes('RANK') || u === 'JUARA' ||
                     u.includes('PERSEN') || u === '%' || u === 'PREDIKAT' ||
-                    u === 'SAKIT' || u === 'IZIN' || u === 'ALPA' || u === 'ALPHA' || u === 'ABSENSI' || u === 'KET' || u === 'KETERANGAN' || u === 'S' || u === 'I' || u === 'A'
+                    u === 'SAKIT' || u === 'IZIN' || u === 'ALPA' || u === 'ALPHA' || u === 'ABSENSI' || u === 'KET' || u === 'KETERANGAN'
                 ) {
                     excludedCols.add(idx);
                 }
@@ -754,15 +872,16 @@
                 return;
             }
 
-            // 3. Ekstraksi Baris Siswa
+            const dataStartIdx = subHeaderRowIdx !== -1 ? subHeaderRowIdx + 1 : headerRowIdx + 1;
             const tempStudents = [];
+
             for (let r = dataStartIdx; r < rawRows.length; r++) {
                 const row = rawRows[r];
                 if (!row || row.length === 0) continue;
 
                 const namaVal = String(row[colNama] || '').trim();
                 const namaUpper = namaVal.toUpperCase();
-                if (!namaVal || namaUpper.startsWith('JUMLAH') || namaUpper.startsWith('RATA') || namaUpper.startsWith('TERTINGGI') || namaUpper.startsWith('TERENDAH') || namaUpper.startsWith('KKM') || namaUpper.startsWith('PERSENTASE') || namaUpper.startsWith('MENGETAHUI') || namaUpper.startsWith('KEPALA') || namaUpper.startsWith('CIOMAS')) {
+                if (!namaVal || namaUpper.startsWith('JUMLAH') || namaUpper.startsWith('RATA') || namaUpper.startsWith('TERTINGGI') || namaUpper.startsWith('TERENDAH') || namaUpper.startsWith('KKM') || namaUpper.startsWith('PERSENTASE') || namaUpper.startsWith('MENGETAHUI') || namaUpper.startsWith('KEPALA')) {
                     continue;
                 }
 
@@ -784,8 +903,7 @@
                 return;
             }
 
-            // 4. Deteksi SELURUH kolom mata pelajaran (100% kolom nilai dari kiri hingga ujung kanan)
-            allDetectedSubjects = [];
+            subjectColumns = [];
             for (let c = 0; c < maxCols; c++) {
                 if (excludedCols.has(c)) continue;
                 const h = combinedHeaders[c] || '';
@@ -794,20 +912,16 @@
                 let numericCount = 0;
                 tempStudents.forEach(st => {
                     const rawVal = st.rawRow[c];
-                    const strVal = String(rawVal !== undefined && rawVal !== null ? rawVal : '').trim();
-                    if (strVal !== '') {
-                        const num = parseFloat(strVal.replace(',', '.'));
-                        if (!isNaN(num) && num >= 0 && num <= 100) {
-                            numericCount++;
-                        }
+                    const num = parseFloat(String(rawVal !== undefined && rawVal !== null ? rawVal : '').replace(',', '.'));
+                    if (!isNaN(num) && num >= 0 && num <= 100) {
+                        numericCount++;
                     }
                 });
 
                 const isGroupLabelOnly = (u === 'MATA PELAJARAN' || u === 'MAPEL' || u === 'NILAI' || u === 'PENGETAHUAN' || u === 'KETERAMPILAN') && numericCount === 0;
-                // Sertakan semua kolom yang memiliki header valid ATAU berisi minimal 1 nilai angka siswa
                 if (!isGroupLabelOnly && (h !== '' || numericCount > 0)) {
-                    const finalLabel = h || `Mapel ${allDetectedSubjects.length + 1}`;
-                    allDetectedSubjects.push({
+                    const finalLabel = h || `Mapel ${subjectColumns.length + 1}`;
+                    subjectColumns.push({
                         colIndex: c,
                         fullName: finalLabel,
                         shortName: getShortSubjectName(finalLabel),
@@ -816,18 +930,16 @@
                 }
             }
 
-            if (allDetectedSubjects.length === 0) {
+            if (subjectColumns.length === 0) {
                 showToast('Kolom mata pelajaran tidak terdeteksi.', 'error');
                 return;
             }
 
-            // 5. Susun objek akhir siswa
             parsedStudents = tempStudents.map(st => {
                 const scores = {};
-                allDetectedSubjects.forEach(subj => {
+                subjectColumns.forEach(subj => {
                     const rawVal = st.rawRow[subj.colIndex];
-                    const strVal = String(rawVal !== undefined && rawVal !== null ? rawVal : '').trim();
-                    const num = strVal !== '' ? parseFloat(strVal.replace(',', '.')) : NaN;
+                    const num = parseFloat(String(rawVal !== undefined && rawVal !== null ? rawVal : '').replace(',', '.'));
                     scores[subj.colIndex] = (!isNaN(num) && num >= 0 && num <= 100) ? num : null;
                 });
 
@@ -847,122 +959,33 @@
                 };
             });
 
-            // Update judul UI
-            document.getElementById('leger-title').textContent = docTitle;
+            const legerTitleEl = document.getElementById('leger-title');
+            if (legerTitleEl) legerTitleEl.textContent = docTitle;
             updateHeaderSubtitle();
+            renderSubjectPills();
 
-            // Tampilkan area hasil
-            document.getElementById('empty-state').classList.add('hidden');
-            document.getElementById('result-section').classList.remove('hidden');
+            const emptyEl = document.getElementById('empty-state');
+            const resultEl = document.getElementById('result-section');
+            if (emptyEl) emptyEl.classList.add('hidden');
+            if (resultEl) resultEl.classList.remove('hidden');
 
             updatePaperPreviewStyle();
             recalculateAll();
-            showToast(`Berhasil memuat ${parsedStudents.length} siswa & ${allDetectedSubjects.length} kolom mata pelajaran!`, 'success');
-        }
-
-        function updateHeaderSubtitle() {
-            const schoolName = (document.getElementById('school-name-input').value || 'MADRASAH IBTIDAIYAH (MI) AL INAYAH').trim();
-            const academicYear = (document.getElementById('academic-year-input').value || '2026/2027').trim();
-            const semester = document.getElementById('semester-input').value || 'I (Ganjil)';
-            const kkmVal = document.getElementById('kkm-input').value || 75;
-
-            const schoolEl = document.getElementById('leger-school-name');
-            const subEl = document.getElementById('leger-subtitle');
-            if (schoolEl) schoolEl.textContent = schoolName;
-            if (subEl) {
-                subEl.textContent = `Tahun Ajaran ${academicYear} • Semester ${semester} • KKTP/KKM: ${kkmVal}`;
-            }
-        }
-
-        function renderSubjectPills() {
-            const subjCountEl = document.getElementById('detected-subj-count');
-            const subjPillsEl = document.getElementById('detected-subj-pills');
-            if (!subjCountEl || !subjPillsEl) return;
-
-            const activeCount = allDetectedSubjects.filter(s => s.active).length;
-            subjCountEl.textContent = `${activeCount}/${allDetectedSubjects.length}`;
-            subjPillsEl.innerHTML = allDetectedSubjects.map((s, i) => {
-                const cls = s.active
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-                    : 'bg-slate-100 text-slate-400 border-slate-200 line-through opacity-70 hover:opacity-100';
-                return `<button type="button" onclick="toggleSubjectColumn(${i})" class="px-2 py-0.5 border rounded-md font-medium transition cursor-pointer" title="Klik untuk tampilkan/sembunyikan: ${s.fullName}">${i + 1}. ${s.shortName}</button>`;
-            }).join('');
-        }
-
-        function toggleSubjectColumn(idx) {
-            if (!allDetectedSubjects[idx]) return;
-            const activeCount = allDetectedSubjects.filter(s => s.active).length;
-            if (allDetectedSubjects[idx].active && activeCount <= 1) {
-                showToast('Minimal harus ada 1 mata pelajaran aktif.', 'warning');
-                return;
-            }
-            allDetectedSubjects[idx].active = !allDetectedSubjects[idx].active;
-            recalculateAll();
-        }
-
-        function handleLogoLoadError(imgEl) {
-            if (!imgEl) return;
-            if (!imgEl.dataset.triedAlt) {
-                imgEl.dataset.triedAlt = '1';
-                imgEl.src = '2.png';
-                return;
-            }
-            imgEl.classList.add('hidden');
-            const fb = document.getElementById('school-logo-fallback');
-            if (fb) fb.classList.remove('hidden');
-        }
-
-        function handleLogoUpload(input) {
-            if (!input || !input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const labelEl = document.getElementById('logo-file-label');
-            if (labelEl) labelEl.textContent = file.name;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const imgEl = document.getElementById('school-logo-img');
-                const fbEl = document.getElementById('school-logo-fallback');
-                const resetBtn = document.getElementById('btn-reset-logo');
-                if (imgEl) {
-                    imgEl.src = e.target.result;
-                    imgEl.classList.remove('hidden');
-                }
-                if (fbEl) fbEl.classList.add('hidden');
-                if (resetBtn) resetBtn.classList.remove('hidden');
-                showToast('Logo madrasah berhasil diperbarui!', 'success');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function resetDefaultLogo() {
-            const imgEl = document.getElementById('school-logo-img');
-            const fbEl = document.getElementById('school-logo-fallback');
-            const resetBtn = document.getElementById('btn-reset-logo');
-            const labelEl = document.getElementById('logo-file-label');
-            const logoInput = document.getElementById('logo-upload');
-            if (logoInput) logoInput.value = '';
-            if (labelEl) labelEl.textContent = 'Ganti File Logo (2.png)';
-            if (imgEl) {
-                delete imgEl.dataset.triedAlt;
-                imgEl.src = './2.png';
-                imgEl.classList.remove('hidden');
-            }
-            if (fbEl) fbEl.classList.add('hidden');
-            if (resetBtn) resetBtn.classList.add('hidden');
-            showToast('Logo dikembalikan ke bawaan (2.png).', 'info');
+            showToast(`Berhasil memuat ${parsedStudents.length} siswa & ${subjectColumns.length} mata pelajaran!`, 'success');
         }
 
         function toggleChartsPanel() {
             const panel = document.getElementById('charts-panel');
-            panel.classList.toggle('hidden');
+            if (panel) panel.classList.toggle('hidden');
         }
 
         function updatePaperPreviewStyle() {
-            const size = document.getElementById('paper-size').value;
-            const orientation = document.getElementById('paper-orientation').value;
+            const sizeEl = document.getElementById('paper-size');
+            const orientEl = document.getElementById('paper-orientation');
+            const size = sizeEl ? sizeEl.value : 'F4';
+            const orientation = orientEl ? orientEl.value : 'landscape';
             const dynamicStyle = document.getElementById('dynamic-print-style');
             const infoEl = document.getElementById('print-paper-info');
-            const sheetEl = document.getElementById('printable-area');
 
             let pageSizeCss = '330mm 215mm';
             if (size === 'A4') {
@@ -975,9 +998,6 @@
 
             if (dynamicStyle) {
                 dynamicStyle.textContent = `@page { size: ${pageSizeCss}; margin: 5mm 6mm; }`;
-            }
-            if (sheetEl) {
-                sheetEl.style.maxWidth = orientation === 'portrait' ? '920px' : '100%';
             }
             if (infoEl) {
                 const orientText = orientation === 'landscape' ? 'Landscape' : 'Portrait';
@@ -994,38 +1014,55 @@
         }
 
         function updateSignaturePreview() {
-            const kepmadNama = document.getElementById('kepmad-nama').value.trim() || 'Kartini, S.Pd.I.';
-            const kepmadIdType = document.getElementById('kepmad-id-type').value || 'NIP';
-            const kepmadNip = document.getElementById('kepmad-nip').value.trim();
+            const kepmadNamaEl = document.getElementById('kepmad-nama');
+            const kepmadIdTypeEl = document.getElementById('kepmad-id-type');
+            const kepmadNipEl = document.getElementById('kepmad-nip');
+            const guruNamaEl = document.getElementById('guru-nama');
+            const guruIdTypeEl = document.getElementById('guru-id-type');
+            const guruNipEl = document.getElementById('guru-nip');
+            const presetEl = document.getElementById('wali-kelas-preset');
 
-            const guruNama = document.getElementById('guru-nama').value.trim() || '..........................................';
-            const guruIdType = document.getElementById('guru-id-type').value || 'NUPTK';
-            const guruNip = document.getElementById('guru-nip').value.trim();
-            const presetVal = document.getElementById('wali-kelas-preset').value;
+            const kepmadNama = (kepmadNamaEl ? kepmadNamaEl.value.trim() : '') || 'Kartini, S.Pd.I.';
+            const kepmadIdType = kepmadIdTypeEl ? kepmadIdTypeEl.value : 'NIP';
+            const kepmadNip = kepmadNipEl ? kepmadNipEl.value.trim() : '';
 
-            document.getElementById('sig-kepmad-nama').textContent = kepmadNama;
-            document.getElementById('sig-kepmad-nip').textContent = kepmadNip ? `${kepmadIdType}. ${kepmadNip}` : `${kepmadIdType}. -`;
+            const guruNama = (guruNamaEl ? guruNamaEl.value.trim() : '') || '..........................................';
+            const guruIdType = guruIdTypeEl ? guruIdTypeEl.value : 'NUPTK';
+            const guruNip = guruNipEl ? guruNipEl.value.trim() : '';
+            const presetVal = presetEl ? presetEl.value : '';
+
+            const sigKepmadNama = document.getElementById('sig-kepmad-nama');
+            const sigKepmadNip = document.getElementById('sig-kepmad-nip');
+            const sigGuruJabatan = document.getElementById('sig-guru-jabatan');
+            const sigGuruNama = document.getElementById('sig-guru-nama');
+            const sigGuruNip = document.getElementById('sig-guru-nip');
+            const sigTanggal = document.getElementById('sig-tempat-tanggal');
+
+            if (sigKepmadNama) sigKepmadNama.textContent = kepmadNama;
+            if (sigKepmadNip) sigKepmadNip.textContent = kepmadNip ? `${kepmadIdType}. ${kepmadNip}` : `${kepmadIdType}. -`;
 
             const kelasLabel = presetVal ? `Guru Kelas ${presetVal.split('|')[0]}` : 'Guru Kelas';
-            document.getElementById('sig-guru-jabatan').textContent = kelasLabel;
-            document.getElementById('sig-guru-nama').textContent = guruNama;
-            document.getElementById('sig-guru-nip').textContent = guruNip ? `${guruIdType}. ${guruNip}` : `${guruIdType}. -`;
-            document.getElementById('sig-tempat-tanggal').textContent = `Ciomas, ${formatTanggalIndonesia(new Date())}`;
+            if (sigGuruJabatan) sigGuruJabatan.textContent = kelasLabel;
+            if (sigGuruNama) sigGuruNama.textContent = guruNama;
+            if (sigGuruNip) sigGuruNip.textContent = guruNip ? `${guruIdType}. ${guruNip}` : `${guruIdType}. -`;
+            if (sigTanggal) sigTanggal.textContent = `Ciomas, ${formatTanggalIndonesia(new Date())}`;
         }
 
         function applyWaliKelasPreset() {
-            const val = document.getElementById('wali-kelas-preset').value;
+            const presetEl = document.getElementById('wali-kelas-preset');
+            const val = presetEl ? presetEl.value : '';
             if (!val) {
                 updateSignaturePreview();
                 return;
             }
             const parts = val.split('|');
             if (parts.length >= 3) {
-                document.getElementById('guru-nama').value = parts[1];
-                document.getElementById('guru-nip').value = parts[2];
-                if (parts[3]) {
-                    document.getElementById('guru-id-type').value = parts[3];
-                }
+                const guruNamaEl = document.getElementById('guru-nama');
+                const guruNipEl = document.getElementById('guru-nip');
+                const guruIdTypeEl = document.getElementById('guru-id-type');
+                if (guruNamaEl) guruNamaEl.value = parts[1];
+                if (guruNipEl) guruNipEl.value = parts[2];
+                if (parts[3] && guruIdTypeEl) guruIdTypeEl.value = parts[3];
             }
             updateSignaturePreview();
         }
@@ -1034,6 +1071,8 @@
             if (!text) return;
             const upper = text.toUpperCase();
             const presetSelect = document.getElementById('wali-kelas-preset');
+            if (!presetSelect) return;
+
             const classPatterns = [
                 { key: 'VI.B', regex: /\b(VI[\s.\-_]*B|6[\s.\-_]*B)\b/ },
                 { key: 'VI.A', regex: /\b(VI[\s.\-_]*A|6[\s.\-_]*A)\b/ },
@@ -1059,55 +1098,10 @@
             }
         }
 
-        function getShortSubjectName(fullName) {
-            const clean = String(fullName || '').trim();
-            const lower = clean.toLowerCase().replace(/[^a-z0-9\s\-']/g, '').trim();
-            if (SUBJECT_ALIASES[lower]) return SUBJECT_ALIASES[lower];
-            if (clean.length <= 7) return clean.toUpperCase();
-            const words = clean.split(/[\s\-_/]+/).filter(Boolean);
-            if (words.length >= 2) {
-                return words.map(w => w[0].toUpperCase()).join('').slice(0, 6);
-            }
-            return clean.slice(0, 6).toUpperCase();
-        }
-
-        function getPredikat(avg, kkm) {
-            if (avg >= 90) return 'A';
-            if (avg >= 80) return 'B';
-            if (avg >= kkm) return 'C';
-            return 'D';
-        }
-
-        // State global aplikasi
-        let currentWorkbook = null;
-        let parsedStudents = [];
-        let allDetectedSubjects = [];
-        let subjectColumns = [];
-        let subjectChartInstance = null;
-        let predicateChartInstance = null;
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const colors = {
-                success: 'bg-emerald-600 text-white border-emerald-700',
-                error: 'bg-rose-600 text-white border-rose-700',
-                warning: 'bg-amber-500 text-white border-amber-600',
-                info: 'bg-slate-800 text-white border-slate-900'
-            };
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
         function handleFileUpload(file) {
             if (!file) return;
-            document.getElementById('file-name-display').textContent = file.name;
+            const fileDisp = document.getElementById('file-name-display');
+            if (fileDisp) fileDisp.textContent = file.name;
             autoDetectWaliKelasFromText(file.name);
 
             const reader = new FileReader();
@@ -1123,19 +1117,23 @@
 
                     const selectorWrapper = document.getElementById('sheet-selector-wrapper');
                     const selector = document.getElementById('sheet-selector');
-                    selector.innerHTML = '';
-                    sheetNames.forEach((name, idx) => {
-                        const opt = document.createElement('option');
-                        opt.value = name;
-                        opt.textContent = name;
-                        if (idx === 0) opt.selected = true;
-                        selector.appendChild(opt);
-                    });
+                    if (selector) {
+                        selector.innerHTML = '';
+                        sheetNames.forEach((name, idx) => {
+                            const opt = document.createElement('option');
+                            opt.value = name;
+                            opt.textContent = name;
+                            if (idx === 0) opt.selected = true;
+                            selector.appendChild(opt);
+                        });
+                    }
 
-                    if (sheetNames.length > 1) {
-                        selectorWrapper.classList.remove('hidden');
-                    } else {
-                        selectorWrapper.classList.add('hidden');
+                    if (selectorWrapper) {
+                        if (sheetNames.length > 1) {
+                            selectorWrapper.classList.remove('hidden');
+                        } else {
+                            selectorWrapper.classList.add('hidden');
+                        }
                     }
 
                     const cleanFileName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
@@ -1151,20 +1149,20 @@
         function recalculateAll() {
             if (!parsedStudents || parsedStudents.length === 0) return;
 
-            subjectColumns = allDetectedSubjects.filter(s => s.active);
-            renderSubjectPills();
+            const kkmInput = document.getElementById('kkm-input');
+            const pctMethodEl = document.getElementById('pct-method');
+            const kkm = (kkmInput ? parseFloat(kkmInput.value) : 75) || 75;
+            const pctMethod = pctMethodEl ? pctMethodEl.value : 'capaian';
+            const activeSubjects = subjectColumns.filter(s => s.active !== false);
 
-            const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
-            const pctMethod = document.getElementById('pct-method').value;
             updateHeaderSubtitle();
 
-            // 1. Hitung total, rata-rata, persentase, dan predikat tiap siswa
             parsedStudents.forEach(st => {
                 let sum = 0;
                 let validCount = 0;
                 let tuntasCount = 0;
 
-                subjectColumns.forEach(subj => {
+                activeSubjects.forEach(subj => {
                     const val = st.scores[subj.colIndex];
                     if (val !== null && !isNaN(val)) {
                         sum += val;
@@ -1186,7 +1184,6 @@
                 st.predikat = getPredikat(st.avg, kkm);
             });
 
-            // 2. Hitung peringkat (ranking) berdasarkan jumlah nilai lalu rata-rata
             const sortedForRank = [...parsedStudents].sort((a, b) => {
                 if (b.total !== a.total) return b.total - a.total;
                 return b.avg - a.avg;
@@ -1204,17 +1201,20 @@
         }
 
         function renderTableAndStats(kkm) {
-            const searchInputEl = document.getElementById('search-student');
-            const searchQuery = (searchInputEl ? searchInputEl.value : '').toLowerCase().trim();
-            const showNis = document.getElementById('show-nis-col').checked;
-            const fitOnePage = document.getElementById('fit-one-page').checked;
+            const searchEl = document.getElementById('search-student');
+            const showNisEl = document.getElementById('show-nis-col');
+            const fitOnePageEl = document.getElementById('fit-one-page');
+
+            const searchQuery = (searchEl ? searchEl.value : '').toLowerCase().trim();
+            const showNis = showNisEl ? showNisEl.checked : false;
+            const fitOnePage = fitOnePageEl ? fitOnePageEl.checked : true;
+            const activeSubjects = subjectColumns.filter(s => s.active !== false);
 
             const filteredStudents = parsedStudents.filter(st =>
                 st.nama.toLowerCase().includes(searchQuery) ||
                 String(st.nis).toLowerCase().includes(searchQuery)
             );
 
-            // Atur kepadatan baris otomatis agar muat 1 lembar cetak
             const totalRows = filteredStudents.length;
             let cellPy = 'py-1.5';
             let textSizeClass = 'text-[10.5px]';
@@ -1228,108 +1228,101 @@
                 }
             }
 
-            // Susun proporsi lebar kolom (total = 100%, adaptif terhadap jumlah mapel)
             const colgroup = document.getElementById('table-colgroup');
-            const subjCount = subjectColumns.length;
-            const namaPct = subjCount > 14 ? 17.5 : (subjCount > 11 ? 19.5 : 21.5);
-            const noPct = 2.8;
-            const jkPct = 2.8;
-            const jmlPct = 4.6;
-            const rataPct = 4.5;
-            const pctColPct = 5.4;
-            const predPct = 3.8;
-            const rankPct = 3.8;
-            const fixedColsPct = noPct + namaPct + jkPct + jmlPct + rataPct + pctColPct + predPct + rankPct;
-            const remainingForSubj = Math.max(25, 100 - fixedColsPct);
-            const singleSubjPct = (remainingForSubj / Math.max(1, subjCount)).toFixed(3);
+            const subjCount = activeSubjects.length;
+            const fixedColsPct = 3.2 + 21 + 3.2 + 5.2 + 5.2 + 5.8 + 4.4 + 4.4;
+            const remainingForSubj = Math.max(30, 100 - fixedColsPct);
+            const singleSubjPct = (remainingForSubj / Math.max(1, subjCount)).toFixed(2);
 
-            let colgroupHtml = `
-                <col style="width: ${noPct}%;">
-                <col style="width: ${namaPct}%;">
-                <col style="width: ${jkPct}%;">
-            `;
-            subjectColumns.forEach(() => {
-                colgroupHtml += `<col style="width: ${singleSubjPct}%;">`;
-            });
-            colgroupHtml += `
-                <col style="width: ${jmlPct}%;">
-                <col style="width: ${rataPct}%;">
-                <col style="width: ${pctColPct}%;">
-                <col style="width: ${predPct}%;">
-                <col style="width: ${rankPct}%;">
-            `;
-            colgroup.innerHTML = colgroupHtml;
-
-            // Header Tabel
-            const headerRow = document.getElementById('table-header-row');
-            let thHtml = `
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center">No</th>
-                <th class="border border-slate-300 px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center">L/P</th>
-            `;
-            subjectColumns.forEach(subj => {
-                thHtml += `<th class="border border-slate-300 px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
-            });
-            thHtml += `
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Jml</th>
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Rata</th>
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-emerald-100/80 text-emerald-950">% Nilai</th>
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-slate-200/70">Pred</th>
-                <th class="border border-slate-300 px-0.5 ${cellPy} text-center bg-amber-100/80 text-amber-950">Rank</th>
-            `;
-            headerRow.innerHTML = thHtml;
-
-            // Body Tabel
-            const tbody = document.getElementById('table-body');
-            tbody.className = `divide-y divide-slate-200 ${textSizeClass} text-slate-800`;
-            let bodyHtml = '';
-
-            filteredStudents.forEach((st, idx) => {
-                const rowBg = idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white';
-                const nisSub = (showNis && st.nis && st.nis !== '-')
-                    ? `<span class="block text-[8px] text-slate-500 font-normal leading-none mt-0.5">NIS: ${st.nis}</span>`
-                    : '';
-
-                let rowHtml = `<tr class="${rowBg} hover:bg-emerald-50/40">
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-medium">${st.no}</td>
-                    <td class="border border-slate-300 px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
-                        <span class="block truncate">${st.nama}</span>${nisSub}
-                    </td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${st.jk}</td>
+            if (colgroup) {
+                let colgroupHtml = `
+                    <col style="width: 3.2%;">
+                    <col style="width: 21%;">
+                    <col style="width: 3.2%;">
                 `;
-
-                subjectColumns.forEach(subj => {
-                    const val = st.scores[subj.colIndex];
-                    if (val === null || isNaN(val)) {
-                        rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
-                    } else {
-                        const isBelow = val < kkm;
-                        const cellCls = isBelow ? 'text-rose-600 font-bold bg-rose-50/70' : 'text-slate-800';
-                        rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
-                    }
+                activeSubjects.forEach(() => {
+                    colgroupHtml += `<col style="width: ${singleSubjPct}%;">`;
                 });
+                colgroupHtml += `
+                    <col style="width: 5.2%;">
+                    <col style="width: 5.2%;">
+                    <col style="width: 5.8%;">
+                    <col style="width: 4.4%;">
+                    <col style="width: 4.4%;">
+                `;
+                colgroup.innerHTML = colgroupHtml;
+            }
 
-                const predBadge = st.predikat === 'A' ? 'text-emerald-700 font-bold'
-                    : st.predikat === 'B' ? 'text-blue-700 font-bold'
-                    : st.predikat === 'C' ? 'text-amber-700 font-bold'
-                    : 'text-rose-600 font-bold';
+            const headerRow = document.getElementById('table-header-row');
+            if (headerRow) {
+                let thHtml = `
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center">No</th>
+                    <th class="border border-slate-300 px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center">L/P</th>
+                `;
+                activeSubjects.forEach(subj => {
+                    thHtml += `<th class="border border-slate-300 px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
+                });
+                thHtml += `
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Jml</th>
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Rata</th>
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-emerald-100/80 text-emerald-950">% Nilai</th>
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Pred</th>
+                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-amber-100/80 text-amber-950">Rank</th>
+                `;
+                headerRow.innerHTML = thHtml;
+            }
 
-                const rankCls = st.rank <= 3 ? 'bg-amber-50 font-extrabold text-amber-800' : 'font-semibold';
+            const tbody = document.getElementById('table-body');
+            if (tbody) {
+                tbody.className = `divide-y divide-slate-300 ${textSizeClass} text-slate-800`;
+                let bodyHtml = '';
 
-                rowHtml += `
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-bold bg-slate-50">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-semibold bg-slate-50">${st.avg.toFixed(1)}</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center font-bold text-emerald-800 bg-emerald-50/50">${st.percentage.toFixed(1)}%</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center ${rankCls}">${st.rank}</td>
-                </tr>`;
-                bodyHtml += rowHtml;
-            });
-            tbody.innerHTML = bodyHtml;
+                filteredStudents.forEach((st, idx) => {
+                    const rowBg = idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white';
+                    const nisSub = (showNis && st.nis && st.nis !== '-')
+                        ? `<span class="block text-[8.5px] text-slate-500 font-normal leading-none mt-0.5">NIS: ${st.nis}</span>`
+                        : '';
 
-            // Footer Ringkasan per Mata Pelajaran (Rata-Rata & % Ketuntasan Mapel)
-            const tfoot = document.getElementById('table-footer');
-            const subjStats = subjectColumns.map(subj => {
+                    let rowHtml = `<tr class="${rowBg} hover:bg-emerald-50/40">
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-medium">${st.no}</td>
+                        <td class="border border-slate-300 px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
+                            <span class="block truncate">${st.nama}</span>${nisSub}
+                        </td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${st.jk}</td>
+                    `;
+
+                    activeSubjects.forEach(subj => {
+                        const val = st.scores[subj.colIndex];
+                        if (val === null || isNaN(val)) {
+                            rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
+                        } else {
+                            const isBelow = val < kkm;
+                            const cellCls = isBelow ? 'text-rose-600 font-bold bg-rose-50/70' : 'text-slate-800';
+                            rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
+                        }
+                    });
+
+                    const predBadge = st.predikat === 'A' ? 'text-emerald-700 font-bold'
+                        : st.predikat === 'B' ? 'text-blue-700 font-bold'
+                        : st.predikat === 'C' ? 'text-amber-700 font-bold'
+                        : 'text-rose-600 font-bold';
+
+                    const rankCls = st.rank <= 3 ? 'bg-amber-50 font-extrabold text-amber-800' : 'font-semibold';
+
+                    rowHtml += `
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-bold bg-slate-50">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-semibold bg-slate-50">${st.avg.toFixed(1)}</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-bold text-emerald-800 bg-emerald-50/50">${st.percentage.toFixed(1)}%</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center ${rankCls}">${st.rank}</td>
+                    </tr>`;
+                    bodyHtml += rowHtml;
+                });
+                tbody.innerHTML = bodyHtml;
+            }
+
+            const subjStats = activeSubjects.map(subj => {
                 let sum = 0, count = 0, tuntas = 0;
                 parsedStudents.forEach(st => {
                     const v = st.scores[subj.colIndex];
@@ -1348,46 +1341,56 @@
             const overallPct = parsedStudents.reduce((acc, s) => acc + s.percentage, 0) / Math.max(1, parsedStudents.length);
             const overallTotalAvg = parsedStudents.reduce((acc, s) => acc + s.total, 0) / Math.max(1, parsedStudents.length);
 
-            let footerHtml = `
-                <tr class="bg-slate-100">
-                    <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
-                    ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
-                    <td class="border border-slate-300 px-0.5 ${cellPy} text-center text-emerald-800">${overallPct.toFixed(1)}%</td>
-                    <td colspan="2" class="border border-slate-300 px-0.5 ${cellPy} text-center">-</td>
-                </tr>
-                <tr class="bg-emerald-50/80 text-emerald-950">
-                    <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
-                    ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
-                    <td colspan="5" class="border border-slate-300 px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
-                </tr>
-            `;
-            tfoot.innerHTML = footerHtml;
+            const tfoot = document.getElementById('table-footer');
+            if (tfoot) {
+                tfoot.innerHTML = `
+                    <tr class="bg-slate-100">
+                        <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
+                        ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
+                        <td class="border border-slate-300 px-1 ${cellPy} text-center text-emerald-800">${overallPct.toFixed(1)}%</td>
+                        <td colspan="2" class="border border-slate-300 px-1 ${cellPy} text-center">-</td>
+                    </tr>
+                    <tr class="bg-emerald-50/80 text-emerald-950">
+                        <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
+                        ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
+                        <td colspan="5" class="border border-slate-300 px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
+                    </tr>
+                `;
+            }
 
-            // Update Kartu Statistik Atas
             const lCount = parsedStudents.filter(s => s.jk === 'L').length;
             const pCount = parsedStudents.filter(s => s.jk === 'P').length;
             const tuntasStudents = parsedStudents.filter(s => s.avg >= kkm).length;
             const tuntasStudentsPct = (tuntasStudents / Math.max(1, parsedStudents.length)) * 100;
             const topStudent = [...parsedStudents].sort((a, b) => a.rank - b.rank)[0];
 
-            document.getElementById('stat-total-siswa').textContent = `${parsedStudents.length} Siswa`;
-            document.getElementById('stat-gender').textContent = `(L:${lCount} / P:${pCount} • ${subjectColumns.length} Mapel)`;
-            document.getElementById('stat-avg-class').textContent = overallAvg.toFixed(1);
-            document.getElementById('stat-avg-pct').textContent = `${overallPct.toFixed(1)}%`;
-            document.getElementById('stat-tuntas-pct').textContent = `${tuntasStudentsPct.toFixed(1)}%`;
-            document.getElementById('stat-tuntas-count').textContent = `(${tuntasStudents}/${parsedStudents.length} tuntas)`;
+            const statTotalEl = document.getElementById('stat-total-siswa');
+            const statGenderEl = document.getElementById('stat-gender');
+            const statAvgEl = document.getElementById('stat-avg-class');
+            const statAvgPctEl = document.getElementById('stat-avg-pct');
+            const statTuntasPctEl = document.getElementById('stat-tuntas-pct');
+            const statTuntasCountEl = document.getElementById('stat-tuntas-count');
+
+            if (statTotalEl) statTotalEl.textContent = `${parsedStudents.length} Siswa`;
+            if (statGenderEl) statGenderEl.textContent = `(L:${lCount} / P:${pCount} • ${activeSubjects.length} Mapel)`;
+            if (statAvgEl) statAvgEl.textContent = overallAvg.toFixed(1);
+            if (statAvgPctEl) statAvgPctEl.textContent = `${overallPct.toFixed(1)}%`;
+            if (statTuntasPctEl) statTuntasPctEl.textContent = `${tuntasStudentsPct.toFixed(1)}%`;
+            if (statTuntasCountEl) statTuntasCountEl.textContent = `(${tuntasStudents}/${parsedStudents.length} tuntas)`;
 
             if (topStudent) {
-                document.getElementById('stat-top-student').textContent = topStudent.nama;
-                document.getElementById('stat-top-score').textContent = `Rata: ${topStudent.avg.toFixed(1)} (${topStudent.percentage.toFixed(1)}%)`;
+                const topNameEl = document.getElementById('stat-top-student');
+                const topScoreEl = document.getElementById('stat-top-score');
+                if (topNameEl) topNameEl.textContent = topStudent.nama;
+                if (topScoreEl) topScoreEl.textContent = `Rata: ${topStudent.avg.toFixed(1)} (${topStudent.percentage.toFixed(1)}%)`;
             }
 
-            updateCharts(subjStats, kkm);
+            updateCharts(subjStats, activeSubjects);
         }
 
-        function updateCharts(subjStats, kkm) {
+        function updateCharts(subjStats, activeSubjects) {
             if (typeof Chart === 'undefined') return;
 
             const subjCanvas = document.getElementById('subjectChart');
@@ -1400,7 +1403,7 @@
             subjectChartInstance = new Chart(subjCanvas.getContext('2d'), {
                 type: 'bar',
                 data: {
-                    labels: subjectColumns.map(s => s.shortName),
+                    labels: activeSubjects.map(s => s.shortName),
                     datasets: [
                         {
                             label: 'Rata-Rata Nilai',
@@ -1466,62 +1469,35 @@
 
         function printLeger() {
             updatePaperPreviewStyle();
-            updateHeaderSubtitle();
             updateSignaturePreview();
-
-            const printable = document.getElementById('printable-area');
-            const fitOnePage = document.getElementById('fit-one-page').checked;
-            const studentCount = parsedStudents.length;
-
-            // Hitung tinggi halaman cetak bersih (dalam pixel pada 96dpi) agar pas 1 halaman penuh jika siswa <= 42
-            if (printable && fitOnePage && studentCount <= 42) {
-                const size = document.getElementById('paper-size').value;
-                const orientation = document.getElementById('paper-orientation').value;
-                let pageHeightMm = 215; // default F4 landscape
-                if (size === 'A4') pageHeightMm = orientation === 'landscape' ? 210 : 297;
-                else if (size === 'Legal') pageHeightMm = orientation === 'landscape' ? 216 : 356;
-                else pageHeightMm = orientation === 'landscape' ? 215 : 330;
-
-                // Kurangi margin atas-bawah (10mm) lalu konversi mm ke px (1mm ≈ 3.7795px)
-                const availableHeightPx = (pageHeightMm - 12) * 3.7795;
-                const currentHeightPx = printable.scrollHeight;
-
-                if (currentHeightPx > availableHeightPx) {
-                    const scaleRatio = Math.max(0.62, availableHeightPx / currentHeightPx);
-                    printable.style.zoom = scaleRatio.toFixed(3);
-                } else {
-                    printable.style.zoom = '1';
-                }
-            } else if (printable) {
-                printable.style.zoom = '1';
-            }
-
+            updateHeaderSubtitle();
             window.print();
         }
 
-        // Kembalikan skala pratinjau layar setelah dialog cetak ditutup
-        window.addEventListener('afterprint', function () {
-            const printable = document.getElementById('printable-area');
-            if (printable) printable.style.zoom = '1';
-        });
-
         // Event Listeners
-        document.getElementById('excel-upload').addEventListener('change', function (e) {
-            if (e.target.files && e.target.files[0]) {
-                handleFileUpload(e.target.files[0]);
-            }
-        });
+        const excelInput = document.getElementById('excel-upload');
+        if (excelInput) {
+            excelInput.addEventListener('change', function (e) {
+                if (e.target.files && e.target.files[0]) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+        }
 
-        document.getElementById('sheet-selector').addEventListener('change', function (e) {
-            if (currentWorkbook && e.target.value) {
-                parseSheetData(currentWorkbook.Sheets[e.target.value], e.target.value);
-            }
-        });
+        const sheetSel = document.getElementById('sheet-selector');
+        if (sheetSel) {
+            sheetSel.addEventListener('change', function (e) {
+                if (currentWorkbook && e.target.value) {
+                    parseSheetData(currentWorkbook.Sheets[e.target.value], e.target.value);
+                }
+            });
+        }
 
-        const searchStudentEl = document.getElementById('search-student');
-        if (searchStudentEl) {
-            searchStudentEl.addEventListener('input', function () {
-                const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
+        const searchInp = document.getElementById('search-student');
+        if (searchInp) {
+            searchInp.addEventListener('input', function () {
+                const kkmEl = document.getElementById('kkm-input');
+                const kkm = (kkmEl ? parseFloat(kkmEl.value) : 75) || 75;
                 renderTableAndStats(kkm);
             });
         }
@@ -1545,9 +1521,10 @@
             });
         }
 
-        // Inisialisasi tanggal cetak hari ini & pratinjau kertas saat halaman dimuat
+        // Inisialisasi saat halaman dimuat
         updatePaperPreviewStyle();
         updateSignaturePreview();
+        updateHeaderSubtitle();
     </script>
 </body>
 </html>
