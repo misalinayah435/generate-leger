@@ -259,6 +259,18 @@
                         <input type="text" id="school-name-input" value="MADRASAH IBTIDAIYAH (MI) AL INAYAH" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
 
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Logo Madrasah (2.png)</label>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="document.getElementById('logo-upload').click()" class="flex-1 px-2.5 py-1.5 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-400 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="image" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span id="logo-file-label">Ganti File Logo (2.png)</span>
+                            </button>
+                            <button type="button" id="btn-reset-logo" onclick="resetDefaultLogo()" class="hidden px-2 py-1.5 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg text-[11px] font-semibold hover:bg-rose-100" title="Kembalikan Logo Bawaan">Reset</button>
+                            <input type="file" id="logo-upload" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Tahun Ajaran</label>
@@ -401,32 +413,72 @@
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <div class="relative">
                                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                            <!-- Kop Dokumen Leger Resmi dengan Logo di Samping Kiri -->
+                                <input type="text" id="search-student" placeholder="Cari siswa..." class="pl-8 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 outline-none w-32 sm:w-36 bg-slate-50/50">
+                            </div>
+                            <button onclick="toggleChartsPanel()" id="btn-toggle-charts" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+                                <span>Grafik</span>
+                            </button>
+                            <button onclick="printLeger()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition flex items-center gap-1.5">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                                <span>Cetak Leger</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Info Kolom Terdeteksi -->
+                    <div id="detected-subjects-bar" class="bg-white px-4 py-2.5 rounded-xl border border-slate-200/90 flex flex-wrap items-center gap-1.5 text-[11px] no-print">
+                        <span class="font-bold text-slate-600 mr-1">Kolom Mapel Aktif (<span id="detected-subj-count">0</span>):</span>
+                        <div id="detected-subj-pills" class="flex flex-wrap gap-1"></div>
+                    </div>
+
+                    <!-- Panel Grafik Persentase -->
+                    <div id="charts-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4 no-print">
+                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                            <h3 class="text-sm font-bold text-slate-800">Persentase Capaian & Ketuntasan per Mata Pelajaran</h3>
+                            <p class="text-[11px] text-slate-500 mb-3">Perbandingan rata-rata nilai dan persentase siswa yang mencapai KKM pada tiap mapel</p>
+                            <div class="h-56 w-full">
+                                <canvas id="subjectChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800">Distribusi Predikat</h3>
+                                <p class="text-[11px] text-slate-500 mb-3">Proporsi kategori nilai siswa</p>
+                                <div class="h-40 w-full flex items-center justify-center">
+                                    <canvas id="predicateChart"></canvas>
+                                </div>
+                            </div>
+                            <div id="predicate-legend" class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-slate-100 text-[11px]"></div>
+                        </div>
+                    </div>
+
+                    <!-- DOKUMEN LEMBAR KERTAS LEGER (Area Cetak Utama) -->
+                    <div class="overflow-x-auto custom-scrollbar pb-4">
+                        <div id="printable-area" class="paper-preview-sheet rounded-2xl p-5 sm:p-6 mx-auto w-full">
+                            
+                            <!-- Kop Dokumen Leger Resmi dengan Logo 2.png di Samping Kiri -->
                             <div class="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-slate-700 print:pb-1.5 print:mb-1.5">
-                                <!-- Logo MI Al-Inayah (Kiri) -->
+                                <!-- Logo MI Al-Inayah (2.png) -->
                                 <div class="w-14 h-14 sm:w-16 sm:h-16 print:w-12 print:h-12 shrink-0 flex items-center justify-center">
-                                    <svg viewBox="0 0 220 230" class="w-full h-full drop-shadow-2xs" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MI Al-Inayah Bogor">
-                                        <!-- Segi Lima Luar & Dalam -->
+                                    <img id="school-logo-img" src="./2.png" alt="Logo MI Al-Inayah" class="w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
+                                    <svg id="school-logo-fallback" viewBox="0 0 220 230" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MI Al-Inayah Bogor">
                                         <polygon points="110,8 212,82 173,218 47,218 8,82" fill="#8CC63F" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
                                         <polygon points="110,16 203,85 167,211 53,211 17,85" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round"/>
-                                        <!-- Teks Melengkung Atas -->
                                         <defs>
                                             <path id="archTextPath" d="M 30,115 A 82,82 0 0,1 190,115" />
                                         </defs>
                                         <text font-family="Arial, sans-serif" font-size="11.2" font-weight="800" fill="#18181b" letter-spacing="0.4">
                                             <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">YAYASAN PENDIDIKAN ISLAM INAYATUL AMANAH</textPath>
                                         </text>
-                                        <!-- Bintang -->
                                         <polygon points="110,48 113.5,58 124,58 115.5,64 118.5,74 110,68 101.5,74 104.5,64 96,58 106.5,58" fill="#18181b"/>
-                                        <!-- 5 Garis Horizontal Bertingkat -->
                                         <line x1="82" y1="79" x2="138" y2="79" stroke="#18181b" stroke-width="2.2"/>
                                         <line x1="77" y1="84" x2="143" y2="84" stroke="#18181b" stroke-width="2.2"/>
                                         <line x1="72" y1="89" x2="148" y2="89" stroke="#18181b" stroke-width="2.2"/>
                                         <line x1="67" y1="94" x2="153" y2="94" stroke="#18181b" stroke-width="2.2"/>
                                         <line x1="62" y1="99" x2="158" y2="99" stroke="#18181b" stroke-width="2.2"/>
-                                        <!-- Kaligrafi Arab Al-Inayah -->
                                         <text x="110" y="131" font-family="'Traditional Arabic', 'Amiri', serif" font-size="34" font-weight="bold" fill="#18181b" text-anchor="middle">العنايه</text>
-                                        <!-- Kitab Terbuka -->
                                         <g fill="none" stroke="#18181b" stroke-width="2.4" stroke-linejoin="round">
                                             <path d="M 62,143 Q 86,140 110,149 Q 134,140 158,143 L 164,178 Q 137,173 110,183 Q 83,173 56,178 Z"/>
                                             <line x1="110" y1="149" x2="110" y2="183"/>
@@ -439,11 +491,21 @@
                                             <path d="M 154,165 Q 133,163 116,169" stroke-width="1.6"/>
                                             <path d="M 155,171 Q 133,169 116,175" stroke-width="1.6"/>
                                         </g>
-                                        <!-- Teks MI BOGOR -->
                                         <text x="110" y="196" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">MI</text>
                                         <text x="110" y="209" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">BOGOR</text>
                                     </svg>
                                 </div>
+
+                                <!-- Teks Kop Tengah -->
+                                <div class="flex-1 text-center">
+                                    <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
+                                    <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
+                                    <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
+                                </div>
+
+                                <!-- Penyeimbang Kanan agar judul tetap tepat di tengah -->
+                                <div class="w-16 sm:w-20 print:w-14 shrink-0 hidden sm:block print:block"></div>
+                            </div>
 
                                 <!-- Teks Kop Tengah -->
                                 <div class="flex-1 text-center">
@@ -536,7 +598,8 @@
                     'file-up': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>',
                     'upload': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
                     'search': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-                    'bar-chart-3': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>'
+                    'bar-chart-3': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
+                    'image': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'
                 };
                 document.querySelectorAll('[data-lucide]').forEach(el => {
                     const iconName = el.getAttribute('data-lucide');
@@ -811,31 +874,82 @@
             }
         }
 
-        function toggleSubjectColumn(colIndex) {
-            const target = allDetectedSubjects.find(s => s.colIndex === colIndex);
-            if (!target) return;
-            const activeCount = allDetectedSubjects.filter(s => s.active).length;
-            if (target.active && activeCount <= 1) {
-                showToast('Minimal harus ada 1 mata pelajaran aktif.', 'warning');
-                return;
-            }
-            target.active = !target.active;
-            recalculateAll();
-        }
-
         function renderSubjectPills() {
             const subjCountEl = document.getElementById('detected-subj-count');
             const subjPillsEl = document.getElementById('detected-subj-pills');
             if (!subjCountEl || !subjPillsEl) return;
 
-            const activeList = allDetectedSubjects.filter(s => s.active);
-            subjCountEl.textContent = `${activeList.length}/${allDetectedSubjects.length}`;
+            const activeCount = allDetectedSubjects.filter(s => s.active).length;
+            subjCountEl.textContent = `${activeCount}/${allDetectedSubjects.length}`;
             subjPillsEl.innerHTML = allDetectedSubjects.map((s, i) => {
                 const cls = s.active
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300 font-semibold'
-                    : 'bg-slate-100 text-slate-400 border-slate-200 line-through';
-                return `<button type="button" onclick="toggleSubjectColumn(${s.colIndex})" class="px-2 py-0.5 border rounded-md transition cursor-pointer hover:opacity-80 ${cls}" title="${s.fullName} (Klik untuk aktif/nonaktif)">${i + 1}. ${s.shortName}</button>`;
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-slate-100 text-slate-400 border-slate-200 line-through opacity-70 hover:opacity-100';
+                return `<button type="button" onclick="toggleSubjectColumn(${i})" class="px-2 py-0.5 border rounded-md font-medium transition cursor-pointer" title="Klik untuk tampilkan/sembunyikan: ${s.fullName}">${i + 1}. ${s.shortName}</button>`;
             }).join('');
+        }
+
+        function toggleSubjectColumn(idx) {
+            if (!allDetectedSubjects[idx]) return;
+            const activeCount = allDetectedSubjects.filter(s => s.active).length;
+            if (allDetectedSubjects[idx].active && activeCount <= 1) {
+                showToast('Minimal harus ada 1 mata pelajaran aktif.', 'warning');
+                return;
+            }
+            allDetectedSubjects[idx].active = !allDetectedSubjects[idx].active;
+            recalculateAll();
+        }
+
+        function handleLogoLoadError(imgEl) {
+            if (!imgEl) return;
+            if (!imgEl.dataset.triedAlt) {
+                imgEl.dataset.triedAlt = '1';
+                imgEl.src = '2.png';
+                return;
+            }
+            imgEl.classList.add('hidden');
+            const fb = document.getElementById('school-logo-fallback');
+            if (fb) fb.classList.remove('hidden');
+        }
+
+        function handleLogoUpload(input) {
+            if (!input || !input.files || !input.files[0]) return;
+            const file = input.files[0];
+            const labelEl = document.getElementById('logo-file-label');
+            if (labelEl) labelEl.textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const imgEl = document.getElementById('school-logo-img');
+                const fbEl = document.getElementById('school-logo-fallback');
+                const resetBtn = document.getElementById('btn-reset-logo');
+                if (imgEl) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                }
+                if (fbEl) fbEl.classList.add('hidden');
+                if (resetBtn) resetBtn.classList.remove('hidden');
+                showToast('Logo madrasah berhasil diperbarui!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetDefaultLogo() {
+            const imgEl = document.getElementById('school-logo-img');
+            const fbEl = document.getElementById('school-logo-fallback');
+            const resetBtn = document.getElementById('btn-reset-logo');
+            const labelEl = document.getElementById('logo-file-label');
+            const logoInput = document.getElementById('logo-upload');
+            if (logoInput) logoInput.value = '';
+            if (labelEl) labelEl.textContent = 'Ganti File Logo (2.png)';
+            if (imgEl) {
+                delete imgEl.dataset.triedAlt;
+                imgEl.src = './2.png';
+                imgEl.classList.remove('hidden');
+            }
+            if (fbEl) fbEl.classList.add('hidden');
+            if (resetBtn) resetBtn.classList.add('hidden');
+            showToast('Logo dikembalikan ke bawaan (2.png).', 'info');
         }
 
         function toggleChartsPanel() {
@@ -1090,7 +1204,8 @@
         }
 
         function renderTableAndStats(kkm) {
-            const searchQuery = (document.getElementById('search-student').value || '').toLowerCase().trim();
+            const searchInputEl = document.getElementById('search-student');
+            const searchQuery = (searchInputEl ? searchInputEl.value : '').toLowerCase().trim();
             const showNis = document.getElementById('show-nis-col').checked;
             const fitOnePage = document.getElementById('fit-one-page').checked;
 
@@ -1403,10 +1518,13 @@
             }
         });
 
-        document.getElementById('search-student').addEventListener('input', function () {
-            const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
-            renderTableAndStats(kkm);
-        });
+        const searchStudentEl = document.getElementById('search-student');
+        if (searchStudentEl) {
+            searchStudentEl.addEventListener('input', function () {
+                const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
+                renderTableAndStats(kkm);
+            });
+        }
 
         // Drag & Drop dukungan pada Drop Zone
         const dropZone = document.getElementById('drop-zone');
