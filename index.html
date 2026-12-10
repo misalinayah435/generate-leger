@@ -1257,7 +1257,10 @@
                 "BAHASA JAWA": "B.JW",
                 "INFORMATIKA": "INF",
                 "TAHFIDZ": "THFZ",
-                "MUATAN LOKAL": "MULOK"
+                "MUATAN LOKAL": "MULOK",
+                "BASD": "Basd",
+                "THS": "THS",
+                "SM": "SM"
             };
             const upper = clean.toUpperCase();
             if (map[upper]) return map[upper];
@@ -1279,7 +1282,7 @@
             return isNaN(num) ? null : num;
         }
 
-        // Deteksi kolom secara menyeluruh
+        // Deteksi kolom secara menyeluruh (Mendukung Header Bertingkat seperti PAI -> QH, AA, FIK, SKI & Mulok -> Basd, INF, THS, SM)
         function parseAndStructureLeger(matrix, sheetName) {
             let headerRowIdx = -1;
             let bestScore = -1;
@@ -1314,13 +1317,25 @@
             const nextRow = matrix[headerRowIdx + 1] || [];
             const thirdRow = matrix[headerRowIdx + 2] || [];
 
-            let dataStartRow = headerRowIdx + 1;
-            const nextRowText = nextRow.join(' ').toUpperCase();
-            if (nextRowText.includes('PENGETAHUAN') || nextRowText.includes('KETERAMPILAN') || nextRowText.includes('NILAI') || nextRowText.includes('KKM')) {
-                dataStartRow = headerRowIdx + 2;
+            // Deteksi apakah baris kedua merupakan sub-header (seperti QH, AA, FIK, SKI di bawah PAI atau Basd, INF, THS, SM di bawah Mulok)
+            let hasSubHeaderRow = false;
+            const nextRowNonEmpty = nextRow.filter(c => String(c || '').trim() !== '');
+            if (nextRowNonEmpty.length >= 2) {
+                let textHeadersInNextRow = 0;
+                nextRowNonEmpty.forEach(cell => {
+                    const s = String(cell).trim();
+                    if (isNaN(Number(s)) && s.length <= 35) {
+                        textHeadersInNextRow++;
+                    }
+                });
+                if (textHeadersInNextRow >= 2) {
+                    hasSubHeaderRow = true;
+                }
             }
+
+            let dataStartRow = hasSubHeaderRow ? headerRowIdx + 2 : headerRowIdx + 1;
             const thirdRowText = thirdRow.join(' ').toUpperCase();
-            if (dataStartRow === headerRowIdx + 2 && (thirdRowText.includes('NILAI') || thirdRowText.includes('PREDIKAT'))) {
+            if (hasSubHeaderRow && (thirdRowText.includes('NILAI') || thirdRowText.includes('PREDIKAT'))) {
                 dataStartRow = headerRowIdx + 3;
             }
 
@@ -1333,32 +1348,39 @@
             ];
 
             const potentialSubjectCols = [];
+            const maxCols = Math.max(headerRow.length, nextRow.length);
 
-            for (let c = 0; c < headerRow.length; c++) {
-                let rawHeader = String(headerRow[c] || '').trim();
-                const subHeader = (dataStartRow > headerRowIdx + 1) ? String(matrix[headerRowIdx + 1][c] || '').trim() : '';
+            for (let c = 0; c < maxCols; c++) {
+                const topHeader = String(headerRow[c] || '').trim();
+                const subHeader = hasSubHeaderRow ? String(nextRow[c] || '').trim() : '';
 
-                if (!rawHeader && subHeader) rawHeader = subHeader;
+                // Prioritaskan baris bawah/kedua (subHeader) jika tersedia (contoh: PAI -> QH, AA, FIK, SKI; Mulok -> Basd, INF, THS, SM)
+                let rawHeader = subHeader ? subHeader : topHeader;
                 const upper = rawHeader.toUpperCase();
+                const topUpper = topHeader.toUpperCase();
 
-                if (colNo === -1 && (upper === 'NO' || upper === 'NO.' || upper === 'URUT')) {
+                if (colNo === -1 && (upper === 'NO' || upper === 'NO.' || upper === 'URUT' || topUpper === 'NO' || topUpper === 'NO.')) {
                     colNo = c;
                     continue;
                 }
-                if (colNis === -1 && (upper.includes('NIS') || upper.includes('INDUK'))) {
+                if (colNis === -1 && (upper.includes('NIS') || upper.includes('INDUK') || topUpper.includes('NIS') || topUpper.includes('INDUK'))) {
                     colNis = c;
                     continue;
                 }
-                if (colNama === -1 && upper.includes('NAMA')) {
+                if (colNama === -1 && (upper.includes('NAMA') || topUpper.includes('NAMA'))) {
                     colNama = c;
                     continue;
                 }
-                if (colJk === -1 && (upper === 'L/P' || upper === 'JK' || upper.includes('KELAMIN') || upper === 'GENDER')) {
+                if (colJk === -1 && (upper === 'L/P' || upper === 'JK' || upper.includes('KELAMIN') || upper === 'GENDER' || topUpper === 'L/P' || topUpper === 'JK')) {
                     colJk = c;
                     continue;
                 }
 
-                const isSummary = excludedSummaryKeywords.some(kw => upper === kw || upper.startsWith(kw + ' ') || upper.endsWith(' ' + kw) || upper.includes('JUMLAH') || upper.includes('RATA') || upper.includes('PERINGKAT') || upper.includes('RANK'));
+                const isSummary = excludedSummaryKeywords.some(kw =>
+                    upper === kw || upper.startsWith(kw + ' ') || upper.endsWith(' ' + kw) ||
+                    upper.includes('JUMLAH') || upper.includes('RATA') || upper.includes('PERINGKAT') || upper.includes('RANK') ||
+                    topUpper.includes('JUMLAH') || topUpper.includes('RATA') || topUpper.includes('PERINGKAT') || topUpper.includes('RANK')
+                );
                 if (isSummary) continue;
 
                 let label = rawHeader;
@@ -1401,7 +1423,7 @@
             }
 
             if (colNama === -1) {
-                for (let c = 0; c < Math.min(5, headerRow.length); c++) {
+                for (let c = 0; c < Math.min(5, maxCols); c++) {
                     if (c === colNo || c === colNis) continue;
                     const sample = String((matrix[dataStartRow] || [])[c] || '').trim();
                     if (sample.length > 3 && isNaN(Number(sample))) {
