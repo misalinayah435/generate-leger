@@ -34,12 +34,62 @@
         }
     </style>
     <style>
+        /* Variabel Tema Cetak & Pratinjau PDF (Minimalis, Elegan & Profesional) */
+        :root, [data-pdf-theme="emerald"] {
+            --pdf-primary: #065f46;
+            --pdf-primary-soft: #ecfdf5;
+            --pdf-header-bg: #064e3b;
+            --pdf-header-text: #ffffff;
+            --pdf-sub-bg: #d1fae5;
+            --pdf-sub-text: #064e3b;
+            --pdf-zebra: #f8fafc;
+            --pdf-border: #cbd5e1;
+            --pdf-accent: #059669;
+        }
+        [data-pdf-theme="navy"] {
+            --pdf-primary: #1e3a8a;
+            --pdf-primary-soft: #eff6ff;
+            --pdf-header-bg: #1e293b;
+            --pdf-header-text: #ffffff;
+            --pdf-sub-bg: #dbeafe;
+            --pdf-sub-text: #1e3a8a;
+            --pdf-zebra: #f8fafc;
+            --pdf-border: #cbd5e1;
+            --pdf-accent: #2563eb;
+        }
+        [data-pdf-theme="monochrome"] {
+            --pdf-primary: #18181b;
+            --pdf-primary-soft: #f4f4f5;
+            --pdf-header-bg: #27272a;
+            --pdf-header-text: #ffffff;
+            --pdf-sub-bg: #e4e4e7;
+            --pdf-sub-text: #18181b;
+            --pdf-zebra: #fafafa;
+            --pdf-border: #d4d4d8;
+            --pdf-accent: #3f3f46;
+        }
+        [data-pdf-theme="royal"] {
+            --pdf-primary: #5b21b6;
+            --pdf-primary-soft: #f5f3ff;
+            --pdf-header-bg: #4c1d95;
+            --pdf-header-text: #ffffff;
+            --pdf-sub-bg: #ede9fe;
+            --pdf-sub-text: #4c1d95;
+            --pdf-zebra: #fafaf9;
+            --pdf-border: #d6d3d1;
+            --pdf-accent: #7c3aed;
+        }
+
         /* Styling Pratinjau Kertas di Layar agar proporsional & elegan */
         .paper-preview-sheet {
             background: #ffffff;
-            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
             border: 1px solid #cbd5e1;
-            transition: all 0.25s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .kop-divider {
+            border-bottom: 2px solid var(--pdf-primary);
         }
 
         /* Tabel pratinjau agar semua kolom terbaca jelas */
@@ -52,6 +102,31 @@
         #leger-table th, #leger-table td {
             overflow: hidden;
             text-overflow: ellipsis;
+            border-color: var(--pdf-border);
+        }
+
+        #leger-table thead th.th-main {
+            background-color: var(--pdf-header-bg);
+            color: var(--pdf-header-text);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        #leger-table thead th.th-accent {
+            background-color: var(--pdf-sub-bg);
+            color: var(--pdf-sub-text);
+        }
+
+        #leger-table tbody tr:nth-child(even) {
+            background-color: var(--pdf-zebra);
+        }
+
+        #leger-table tbody tr:hover {
+            background-color: var(--pdf-primary-soft);
+        }
+
+        #leger-table tfoot tr.tfoot-main {
+            background-color: var(--pdf-primary-soft);
+            color: var(--pdf-primary);
         }
 
         @media print {
@@ -66,7 +141,7 @@
                 print-color-adjust: exact !important;
             }
             /* Sembunyikan elemen non-cetak tanpa mengganggu tata letak arus dokumen normal */
-            .no-print, header, footer, aside, #toast-container, #empty-state, #detected-subjects-bar, #charts-panel {
+            .no-print, header, footer, aside, #toast-container, #empty-state, #detected-subjects-bar, #charts-panel, #mobile-drawer-overlay {
                 display: none !important;
             }
             main, main > div, section, #result-section, #printable-scroll-container {
@@ -119,11 +194,19 @@
             }
             #leger-table th, #leger-table td {
                 display: table-cell !important;
-                border: 0.5pt solid #64748b !important;
+                border: 0.45pt solid #94a3b8 !important;
                 position: static !important;
                 padding-left: 1px !important;
                 padding-right: 1px !important;
-                color: #0f172a !important;
+            }
+            #leger-table thead th.th-main {
+                background-color: var(--pdf-header-bg) !important;
+                color: var(--pdf-header-text) !important;
+                border-color: #64748b !important;
+            }
+            #leger-table thead th.th-accent {
+                background-color: var(--pdf-sub-bg) !important;
+                color: var(--pdf-sub-text) !important;
             }
             #leger-table th {
                 white-space: normal !important;
@@ -134,6 +217,7 @@
             #leger-table td {
                 white-space: nowrap !important;
                 font-size: 8pt !important;
+                color: #0f172a !important;
             }
             #leger-table th.col-nama, #leger-table td.col-nama {
                 padding-left: 4px !important;
@@ -169,40 +253,58 @@
 <body class="bg-slate-100/90 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity no-print"></div>
 
     <!-- Header / Navbar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-2xs">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-2.5 rounded-xl shadow-sm">
-                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95" aria-label="Buka Pengaturan">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+                <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-2 sm:p-2.5 rounded-xl shadow-sm shrink-0">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
-                <div>
-                    <h1 class="text-base font-bold text-slate-900 leading-tight tracking-tight">Leger Rapor Pro</h1>
-                    <p class="text-[11px] text-slate-500 font-medium">Generate Ulang Leger 1 Lembar Presisi & Analisis Persentase</p>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight tracking-tight truncate">Leger Rapor Pro</h1>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">Generate Leger 1 Lembar Presisi & Analisis Nilai</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2.5">
-                <div class="hidden md:flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200/80">
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden xl:flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200/80">
                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                     <span>Auto-Fit 100% Kolom (F4 / A4 / Legal)</span>
                 </div>
-                <button onclick="document.getElementById('excel-upload').click()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-xs">
+                <button onclick="document.getElementById('excel-upload').click()" class="px-3 sm:px-4 py-2 sm:py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-xs">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <span>Unggah File Excel</span>
+                    <span class="hidden sm:inline">Unggah File Excel</span>
+                    <span class="sm:hidden">Unggah</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Workspace: Sidebar Kontrol (Kiri) + Pratinjau Dokumen (Kanan) -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+    <!-- Main Workspace: Sidebar Kontrol (Kiri / Drawer di Mobile) + Pratinjau Dokumen (Kanan) -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             
-            <!-- PANEL KONTROL KIRI -->
-            <aside class="lg:col-span-3 space-y-3.5 no-print">
+            <!-- PANEL KONTROL KIRI (Drawer interaktif pada Mobile/Tablet, Sidebar pada Desktop) -->
+            <aside id="control-sidebar" class="fixed inset-y-0 left-0 z-50 w-[86vw] max-w-xs bg-slate-100 p-4 overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-out lg:static lg:translate-x-0 lg:w-auto lg:max-w-none lg:bg-transparent lg:p-0 lg:overflow-visible lg:col-span-3 space-y-3.5 no-print">
                 
+                <!-- Header Drawer Khusus Mobile -->
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200 lg:hidden">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="settings-2" class="w-4 h-4 text-emerald-600"></i>
+                        Pengaturan Leger & Cetak
+                    </span>
+                    <button type="button" onclick="toggleMobileSidebar(false)" class="p-2 rounded-lg bg-white text-slate-600 hover:text-slate-900 border border-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
                 <!-- 1. Unggah File Excel -->
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90">
                     <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
@@ -220,21 +322,44 @@
 
                     <div id="sheet-selector-wrapper" class="hidden mt-3 pt-2.5 border-t border-slate-100">
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilih Sheet Excel</label>
-                        <select id="sheet-selector" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></select>
+                        <select id="sheet-selector" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none bg-white"></select>
                     </div>
                 </div>
 
-                <!-- 2. Pengaturan Kertas & Cetak 1 Lembar -->
+                <!-- 2. Tema Tampilan PDF & Ukuran Kertas -->
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
                     <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                         <span class="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px]">2</span>
-                        Ukuran Kertas & Cetak
+                        Tema PDF & Ukuran Kertas
                     </h2>
+
+                    <!-- Pemilih Tema Tampilan Hasil Generate PDF -->
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1.5">Tema Desain Tabel PDF</label>
+                        <div class="grid grid-cols-2 gap-1.5" id="pdf-theme-selector">
+                            <button type="button" data-theme="emerald" onclick="setPdfTheme('emerald')" class="theme-btn active flex items-center gap-2 px-2.5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-[11px] font-bold text-emerald-900 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-800 shrink-0 ring-2 ring-emerald-200"></span>
+                                <span class="truncate">Zamrud MI</span>
+                            </button>
+                            <button type="button" data-theme="navy" onclick="setPdfTheme('navy')" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-[11px] font-semibold text-slate-700 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-slate-800 shrink-0"></span>
+                                <span class="truncate">Navy Eksekutif</span>
+                            </button>
+                            <button type="button" data-theme="monochrome" onclick="setPdfTheme('monochrome')" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-[11px] font-semibold text-slate-700 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 shrink-0"></span>
+                                <span class="truncate">Klasik Monokrom</span>
+                            </button>
+                            <button type="button" data-theme="royal" onclick="setPdfTheme('royal')" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-[11px] font-semibold text-slate-700 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-violet-800 shrink-0"></span>
+                                <span class="truncate">Royal Akademik</span>
+                            </button>
+                        </div>
+                    </div>
                     
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Kertas</label>
-                            <select id="paper-size" onchange="updatePaperPreviewStyle()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select id="paper-size" onchange="updatePaperPreviewStyle()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
                                 <option value="F4" selected>F4 / Folio</option>
                                 <option value="A4">A4</option>
                                 <option value="Legal">Legal</option>
@@ -242,7 +367,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Posisi</label>
-                            <select id="paper-orientation" onchange="updatePaperPreviewStyle()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 py-1.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select id="paper-orientation" onchange="updatePaperPreviewStyle()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
                                 <option value="landscape" selected>Landscape</option>
                                 <option value="portrait">Portrait</option>
                             </select>
@@ -270,17 +395,17 @@
 
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Madrasah</label>
-                        <input type="text" id="school-name-input" value="MADRASAH IBTIDAIYAH (MI) AL INAYAH" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <input type="text" id="school-name-input" value="MADRASAH IBTIDAIYAH (MI) AL INAYAH" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Logo Madrasah</label>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="document.getElementById('logo-upload').click()" class="flex-1 px-2.5 py-1.5 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-400 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="document.getElementById('logo-upload').click()" class="flex-1 px-2.5 py-2 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-400 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
                                 <i data-lucide="image" class="w-3.5 h-3.5 text-emerald-600"></i>
                                 <span id="logo-file-label">Ganti File Logo</span>
                             </button>
-                            <button type="button" id="btn-reset-logo" onclick="resetDefaultLogo()" class="hidden px-2 py-1.5 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg text-[11px] font-semibold hover:bg-rose-100" title="Kembalikan Logo Bawaan">Reset</button>
+                            <button type="button" id="btn-reset-logo" onclick="resetDefaultLogo()" class="hidden px-2.5 py-2 bg-rose-50 text-rose-600 border border-rose-200 rounded-lg text-[11px] font-semibold hover:bg-rose-100" title="Kembalikan Logo Bawaan">Reset</button>
                             <input type="file" id="logo-upload" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
                         </div>
                     </div>
@@ -288,11 +413,11 @@
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Tahun Ajaran</label>
-                            <input type="text" id="academic-year-input" value="2026/2027" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="text" id="academic-year-input" value="2026/2027" oninput="updateHeaderSubtitle()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Semester</label>
-                            <select id="semester-input" onchange="updateHeaderSubtitle()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                            <select id="semester-input" onchange="updateHeaderSubtitle()" class="w-full px-2 py-2 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
                                 <option value="I (Ganjil)" selected>I (Ganjil)</option>
                                 <option value="II (Genap)">II (Genap)</option>
                             </select>
@@ -302,11 +427,11 @@
                     <div class="grid grid-cols-3 gap-2 items-end pt-1">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">KKM</label>
-                            <input type="number" id="kkm-input" value="75" min="0" max="100" onchange="recalculateAll()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="number" id="kkm-input" value="75" min="0" max="100" onchange="recalculateAll()" class="w-full px-2 py-2 border border-slate-300 rounded-lg text-xs font-bold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                         <div class="col-span-2">
                             <label class="block text-[11px] font-medium text-slate-600 mb-1">Metode % Nilai</label>
-                            <select id="pct-method" onchange="recalculateAll()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                            <select id="pct-method" onchange="recalculateAll()" class="w-full px-2 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
                                 <option value="capaian">Capaian Skor (%)</option>
                                 <option value="ketuntasan">Ketuntasan Mapel (%)</option>
                             </select>
@@ -323,7 +448,7 @@
 
                     <div>
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Pilih Wali Kelas</label>
-                        <select id="wali-kelas-preset" onchange="applyWaliKelasPreset()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-medium bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <select id="wali-kelas-preset" onchange="applyWaliKelasPreset()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs font-medium bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
                             <option value="">-- Pilih Kelas / Guru --</option>
                             <option value="I.|Siswanti Septiana, S.Pd.I.|5250762665300003|NUPTK">Kelas I - Siswanti Septiana, S.Pd.I.</option>
                             <option value="II.A|Meliana Yulianti, S.Pd.|20229885187001|PegID">Kelas II.A - Meliana Yulianti, S.Pd.</option>
@@ -339,31 +464,38 @@
 
                     <div class="pt-2 border-t border-slate-100 space-y-1.5">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400">Kepala Madrasah (Bawah Kiri)</label>
-                        <input type="text" id="kepmad-nama" value="Kartini, S.Pd.I." oninput="updateSignaturePreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <input type="text" id="kepmad-nama" value="Kartini, S.Pd.I." oninput="updateSignaturePreview()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         <div class="grid grid-cols-5 gap-1.5">
-                            <select id="kepmad-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-1.5 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <select id="kepmad-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-2 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
                                 <option value="NIP" selected>NIP</option>
                                 <option value="NUPTK">NUPTK</option>
                                 <option value="NPK">NPK</option>
                                 <option value="PegID">PegID</option>
                             </select>
-                            <input type="text" id="kepmad-nip" value="197004182005012004" oninput="updateSignaturePreview()" placeholder="Nomor Identitas" class="col-span-3 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="text" id="kepmad-nip" value="197004182005012004" oninput="updateSignaturePreview()" placeholder="Nomor Identitas" class="col-span-3 px-2 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                     </div>
 
                     <div class="pt-2 border-t border-slate-100 space-y-1.5">
                         <label class="block text-[10px] font-semibold uppercase text-slate-400">Guru Kelas (Bawah Kanan)</label>
-                        <input type="text" id="guru-nama" placeholder="Nama Guru Kelas" oninput="updateSignaturePreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <input type="text" id="guru-nama" placeholder="Nama Guru Kelas" oninput="updateSignaturePreview()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         <div class="grid grid-cols-5 gap-1.5">
-                            <select id="guru-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-1.5 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <select id="guru-id-type" onchange="updateSignaturePreview()" class="col-span-2 px-1.5 py-2 border border-slate-300 rounded-lg text-[11px] font-semibold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
                                 <option value="NIP">NIP</option>
                                 <option value="NUPTK" selected>NUPTK</option>
                                 <option value="NPK">NPK</option>
                                 <option value="PegID">PegID</option>
                             </select>
-                            <input type="text" id="guru-nip" placeholder="Nomor Identitas" oninput="updateSignaturePreview()" class="col-span-3 px-2 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <input type="text" id="guru-nip" placeholder="Nomor Identitas" oninput="updateSignaturePreview()" class="col-span-3 px-2 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
                         </div>
                     </div>
+                </div>
+
+                <!-- Tombol Terapkan khusus Mobile Drawer -->
+                <div class="lg:hidden pt-1 pb-4">
+                    <button type="button" onclick="toggleMobileSidebar(false)" class="w-full py-2.5 bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm">
+                        Terapkan & Lihat Pratinjau
+                    </button>
                 </div>
 
             </aside>
@@ -372,15 +504,15 @@
             <section class="lg:col-span-9 space-y-4 min-w-0">
 
                 <!-- Empty State -->
-                <div id="empty-state" class="bg-white rounded-2xl border border-slate-200 p-12 sm:p-20 text-center shadow-xs">
+                <div id="empty-state" class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-16 text-center shadow-xs">
                     <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-100">
                         <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-800">Siap Mengolah Leger Nilai Excel</h3>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800">Siap Mengolah Leger Nilai Excel</h3>
                     <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5 mb-6 leading-relaxed">
-                        Unggah file Excel leger nilai Anda untuk menyusun ulang seluruh mata pelajaran, menghitung <strong>persentase nilai & peringkat</strong>, dan mencetaknya dalam <strong>1 lembar utuh</strong>.
+                        Unggah file Excel leger nilai Anda untuk menyusun ulang seluruh mata pelajaran, mengurutkan peringkat/nilai, memilih tema desain, dan mencetaknya dalam <strong>1 lembar utuh</strong>.
                     </p>
-                    <button onclick="document.getElementById('excel-upload').click()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center gap-2">
+                    <button onclick="document.getElementById('excel-upload').click()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center gap-2">
                         <i data-lucide="upload" class="w-4 h-4"></i>
                         Pilih File Excel Leger
                     </button>
@@ -390,9 +522,9 @@
                 <div id="result-section" class="hidden space-y-3.5">
                     
                     <!-- Baris Ringkasan Statistik & Tombol Aksi Utama -->
-                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-3 no-print">
                         <!-- 4 Metrik Ringkas -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 flex-1">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                             <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70">
                                 <span class="text-[10px] font-bold text-slate-400 uppercase block">Siswa & Mapel</span>
                                 <div class="flex items-baseline gap-1.5 mt-0.5">
@@ -423,32 +555,59 @@
                             </div>
                         </div>
 
-                        <!-- Tombol Cari, Toggle Grafik, & Cetak -->
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <div class="relative">
-                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="search-student" placeholder="Cari siswa..." class="pl-8 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 outline-none w-32 sm:w-36 bg-slate-50/50">
+                        <!-- Toolbar Filter Urutkan, Cari, Tema Cepat, Grafik & Cetak -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Cari Siswa -->
+                                <div class="relative flex-1 sm:flex-initial">
+                                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="search-student" placeholder="Cari nama / NIS..." class="pl-8 pr-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 outline-none w-full sm:w-40 bg-slate-50/70">
+                                </div>
+
+                                <!-- Filter Urutkan Berdasarkan Rata-Rata / Jumlah Nilai -->
+                                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 flex-1 sm:flex-initial">
+                                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                                    <select id="sort-by-select" onchange="handleSortChange()" class="bg-transparent text-xs font-semibold text-slate-700 outline-none cursor-pointer w-full">
+                                        <option value="default">Urutan Asli Excel</option>
+                                        <option value="avg-desc">Rata-Rata: Tertinggi → Terendah</option>
+                                        <option value="avg-asc">Rata-Rata: Terendah → Tertinggi</option>
+                                        <option value="total-desc">Jumlah Nilai: Tertinggi → Terendah</option>
+                                        <option value="total-asc">Jumlah Nilai: Terendah → Tertinggi</option>
+                                        <option value="name-asc">Nama Siswa: A → Z</option>
+                                    </select>
+                                </div>
                             </div>
-                            <button onclick="toggleChartsPanel()" id="btn-toggle-charts" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
-                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
-                                <span>Grafik</span>
-                            </button>
-                            <button onclick="printLeger()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition flex items-center gap-1.5">
-                                <i data-lucide="printer" class="w-4 h-4"></i>
-                                <span>Cetak Leger</span>
-                            </button>
+
+                            <div class="flex items-center justify-between sm:justify-end gap-2">
+                                <!-- Pill Tema Cepat di Toolbar -->
+                                <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl p-1" title="Pilih Tema Cetak PDF">
+                                    <button type="button" onclick="setPdfTheme('emerald')" class="w-6 h-6 rounded-lg bg-emerald-800 hover:scale-105 transition flex items-center justify-center" title="Tema Zamrud MI"></button>
+                                    <button type="button" onclick="setPdfTheme('navy')" class="w-6 h-6 rounded-lg bg-slate-800 hover:scale-105 transition flex items-center justify-center" title="Tema Navy Eksekutif"></button>
+                                    <button type="button" onclick="setPdfTheme('monochrome')" class="w-6 h-6 rounded-lg bg-zinc-700 hover:scale-105 transition flex items-center justify-center" title="Tema Klasik Monokrom"></button>
+                                    <button type="button" onclick="setPdfTheme('royal')" class="w-6 h-6 rounded-lg bg-violet-800 hover:scale-105 transition flex items-center justify-center" title="Tema Royal Akademik"></button>
+                                </div>
+
+                                <button onclick="toggleChartsPanel()" id="btn-toggle-charts" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+                                    <span>Grafik</span>
+                                </button>
+                                <button onclick="printLeger()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold rounded-xl shadow-xs transition flex items-center gap-1.5">
+                                    <i data-lucide="printer" class="w-4 h-4"></i>
+                                    <span>Cetak / PDF</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Info Kolom Terdeteksi -->
-                    <div id="detected-subjects-bar" class="bg-white px-4 py-2.5 rounded-xl border border-slate-200/90 flex flex-wrap items-center gap-1.5 text-[11px] no-print">
+                    <div id="detected-subjects-bar" class="bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/90 flex flex-wrap items-center gap-1.5 text-[11px] no-print">
                         <span class="font-bold text-slate-600 mr-1">Kolom Mapel Aktif (<span id="detected-subj-count">0</span>):</span>
                         <div id="detected-subj-pills" class="flex flex-wrap gap-1"></div>
                     </div>
 
                     <!-- Panel Grafik Persentase -->
                     <div id="charts-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4 no-print">
-                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                        <div class="lg:col-span-2 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
                             <h3 class="text-sm font-bold text-slate-800">Persentase Capaian & Ketuntasan per Mata Pelajaran</h3>
                             <p class="text-[11px] text-slate-500 mb-3">Perbandingan rata-rata nilai dan persentase siswa yang mencapai KKM pada tiap mapel</p>
                             <div class="h-56 w-full">
@@ -456,7 +615,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-800">Distribusi Predikat</h3>
                                 <p class="text-[11px] text-slate-500 mb-3">Proporsi kategori nilai siswa</p>
@@ -470,70 +629,45 @@
 
                     <!-- DOKUMEN LEMBAR KERTAS LEGER (Area Cetak Utama) -->
                     <div id="printable-scroll-container" class="overflow-x-auto custom-scrollbar pb-4">
-                        <div id="printable-area" class="paper-preview-sheet rounded-2xl p-5 sm:p-6 mx-auto w-full">
+                        <div id="printable-area" data-pdf-theme="emerald" class="paper-preview-sheet rounded-2xl p-4 sm:p-6 mx-auto w-full min-w-[780px] lg:min-w-0">
                             
-                            <!-- Kop Dokumen Leger Resmi dengan Logo MI Al-Inayah Full Colour di Samping Kiri -->
-                            <div class="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-slate-700 print:pb-1.5 print:mb-1.5">
-                                <!-- Logo MI Al-Inayah Full Colour -->
-                                <div class="w-14 h-14 sm:w-16 sm:h-16 print:w-12 print:h-12 shrink-0 flex items-center justify-center">
-                                    <img id="school-logo-img" src="data:image/png;base64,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0p8zAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAM7O4SURBVHja7P17rG39ftf3vb+/3xjzPtdca+29n/085znHF8BxsJ3WNphbEVDbQLgEqkbQNMFGUUKAJmpLI9HQtGrzR9S0UtSmlFSqqjZp+SdRq6pIRErTEJqEkooSQqJAG5tjn+fZ13Wd99sYv9+3f/zGXGvvwwEb28f7XD4v+znrNucYv/Ebc61j+fl+5sfcHRERERERERERERERERERERERERERERERkQ/JFHAQEREREREREREREREREREREREREREREZEPTQEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBAREREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERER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" alt="Logo MI Al-Inayah" class="w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
+                            <!-- Kop Dokumen Leger Resmi Minimalis & Elegan -->
+                            <div class="kop-divider flex items-center justify-between gap-3 pb-2.5 mb-3 print:pb-1.5 print:mb-1.5">
+                                <!-- Logo MI Al-Inayah dari Web Resmi -->
+                                <div class="w-14 h-14 sm:w-18 sm:h-18 print:w-14 print:h-14 shrink-0 flex items-center justify-center">
+                                    <img id="school-logo-img" src="https://pip.misalinayah.sch.id/logomi.png" crossorigin="anonymous" alt="Logo MI Al-Inayah" class="w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
                                     <svg id="school-logo-fallback" viewBox="0 0 220 230" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MI Al-Inayah Bogor">
                                         <polygon points="110,8 212,82 173,218 47,218 8,82" fill="#8CC63F" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
                                         <polygon points="110,16 203,85 167,211 53,211 17,85" fill="none" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round"/>
-                                        <defs>
-                                            <path id="archTextPath" d="M 30,115 A 82,82 0 0,1 190,115" />
-                                        </defs>
-                                        <text font-family="Arial, sans-serif" font-size="11.2" font-weight="800" fill="#18181b" letter-spacing="0.4">
-                                            <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">YAYASAN PENDIDIKAN ISLAM INAYATUL AMANAH</textPath>
-                                        </text>
-                                        <polygon points="110,48 113.5,58 124,58 115.5,64 118.5,74 110,68 101.5,74 104.5,64 96,58 106.5,58" fill="#18181b"/>
-                                        <line x1="82" y1="79" x2="138" y2="79" stroke="#18181b" stroke-width="2.2"/>
-                                        <line x1="77" y1="84" x2="143" y2="84" stroke="#18181b" stroke-width="2.2"/>
-                                        <line x1="72" y1="89" x2="148" y2="89" stroke="#18181b" stroke-width="2.2"/>
-                                        <line x1="67" y1="94" x2="153" y2="94" stroke="#18181b" stroke-width="2.2"/>
-                                        <line x1="62" y1="99" x2="158" y2="99" stroke="#18181b" stroke-width="2.2"/>
-                                        <text x="110" y="131" font-family="'Traditional Arabic', 'Amiri', serif" font-size="34" font-weight="bold" fill="#18181b" text-anchor="middle">العنايه</text>
-                                        <g fill="none" stroke="#18181b" stroke-width="2.4" stroke-linejoin="round">
-                                            <path d="M 62,143 Q 86,140 110,149 Q 134,140 158,143 L 164,178 Q 137,173 110,183 Q 83,173 56,178 Z"/>
-                                            <line x1="110" y1="149" x2="110" y2="183"/>
-                                            <path d="M 68,151 Q 87,149 104,155" stroke-width="1.6"/>
-                                            <path d="M 67,158 Q 87,156 104,162" stroke-width="1.6"/>
-                                            <path d="M 66,165 Q 87,163 104,169" stroke-width="1.6"/>
-                                            <path d="M 65,171 Q 87,169 104,175" stroke-width="1.6"/>
-                                            <path d="M 152,151 Q 133,149 116,155" stroke-width="1.6"/>
-                                            <path d="M 153,158 Q 133,156 116,162" stroke-width="1.6"/>
-                                            <path d="M 154,165 Q 133,163 116,169" stroke-width="1.6"/>
-                                            <path d="M 155,171 Q 133,169 116,175" stroke-width="1.6"/>
-                                        </g>
-                                        <text x="110" y="196" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">MI</text>
-                                        <text x="110" y="209" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">BOGOR</text>
+                                        <text x="110" y="131" font-family="serif" font-size="34" font-weight="bold" fill="#18181b" text-anchor="middle">العنايه</text>
+                                        <text x="110" y="198" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#18181b" text-anchor="middle">MI AL-INAYAH</text>
                                     </svg>
                                 </div>
 
-                                <!-- Teks Kop Tengah (Tunggal, tidak double) -->
+                                <!-- Teks Kop Tengah -->
                                 <div class="flex-1 text-center">
                                     <p id="leger-school-name" class="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider print:text-[11.5pt] leading-tight">MADRASAH IBTIDAIYAH (MI) AL INAYAH</p>
-                                    <h2 id="leger-title" class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
-                                    <p id="leger-subtitle" class="text-xs text-slate-700 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
+                                    <h2 id="leger-title" class="text-sm sm:text-lg font-bold text-slate-800 uppercase tracking-wide print:text-[11pt] leading-snug mt-0.5">LEGER NILAI RAPOR SISWA</h2>
+                                    <p id="leger-subtitle" class="text-[11px] sm:text-xs text-slate-600 mt-0.5 print:text-[8.5pt] print:text-slate-900 font-semibold">Tahun Ajaran 2026/2027 • Semester I (Ganjil) • KKTP/KKM: 75</p>
                                 </div>
 
-                                <!-- Penyeimbang Kanan agar judul tetap tepat di tengah -->
-                                <div class="w-14 sm:w-16 print:w-12 shrink-0 hidden sm:block print:block"></div>
+                                <!-- Penyeimbang Kanan agar judul tetap presisi di tengah -->
+                                <div class="w-14 sm:w-18 print:w-14 shrink-0"></div>
                             </div>
 
-                            <!-- Tabel Leger Utama (Garis tipis halus & Auto-Fit 100% Kolom saat Print) -->
-                            <div class="table-wrapper overflow-x-auto custom-scrollbar">
-                                <table id="leger-table" class="w-full text-left border-collapse border border-slate-300">
+                            <!-- Tabel Leger Utama (Desain Minimalis Elegan & Profesional) -->
+                            <div class="table-wrapper overflow-x-auto custom-scrollbar rounded-lg border border-slate-300 print:rounded-none print:border-none">
+                                <table id="leger-table" class="w-full text-left border-collapse">
                                     <colgroup id="table-colgroup"></colgroup>
                                     <thead>
-                                        <tr id="table-header-row" class="bg-slate-100 text-slate-900 text-[10px] font-bold uppercase border-b border-slate-300">
+                                        <tr id="table-header-row" class="text-[10px] font-bold uppercase tracking-tight">
                                             <!-- Header dinamis -->
                                         </tr>
                                     </thead>
-                                    <tbody id="table-body" class="divide-y divide-slate-300 text-[10.5px] text-slate-800">
+                                    <tbody id="table-body" class="divide-y divide-slate-200 text-[10.5px] text-slate-800">
                                         <!-- Baris siswa dinamis -->
                                     </tbody>
-                                    <tfoot id="table-footer" class="bg-slate-100/90 font-bold text-[10.5px] text-slate-900 border-t border-slate-400">
+                                    <tfoot id="table-footer" class="font-bold text-[10.5px] border-t-2 border-slate-400">
                                         <!-- Footer ringkasan statistik & persentase per mapel -->
                                     </tfoot>
                                 </table>
@@ -547,8 +681,9 @@
                                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> Nilai &lt; KKM (Belum Tuntas)</span>
                                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span> Tuntas (≥ KKM)</span>
                                         <span>• <strong>% Nilai:</strong> Persentase Capaian / Ketuntasan</span>
+                                        <span id="active-sort-badge" class="hidden text-slate-700 font-semibold">• Urutan: Rata-Rata Tertinggi</span>
                                     </div>
-                                    <span id="print-paper-info" class="no-print text-[10px] font-medium text-slate-400">Format Cetak: F4 Landscape (Auto-Fit 1 Lembar)</span>
+                                    <span id="print-paper-info" class="no-print text-[10px] font-medium text-slate-400">Format Cetak: F4 Landscape • Tema Zamrud MI</span>
                                 </div>
 
                                 <!-- Blok Tanda Tangan Resmi: Kepala Madrasah (Kiri) & Guru Kelas (Kanan) -->
@@ -565,7 +700,7 @@
 
                                     <!-- Bawah Kanan: Guru Kelas dengan Tempat Ciomas & Tanggal Cetak Otomatis -->
                                     <div class="flex flex-col items-center text-center">
-                                        <p id="sig-tempat-tanggal" class="font-medium leading-tight">Ciomas, 9 Desember 2026</p>
+                                        <p id="sig-tempat-tanggal" class="font-medium leading-tight">Ciomas, 10 Desember 2026</p>
                                         <p id="sig-guru-jabatan" class="font-medium leading-tight">Guru Kelas</p>
                                         <p class="leading-tight">&nbsp;</p>
                                         <div class="h-14 sm:h-16 print:h-9"></div>
@@ -589,7 +724,55 @@
     </footer>
 
     <script>
-        // Penanganan Logo Madrasah (2.png & cadangan vektor / unggahan lokal)
+        const DEFAULT_LOGO_URL = 'https://pip.misalinayah.sch.id/logomi.png';
+
+        // Kontrol Drawer Sidebar untuk Mobile & Tablet
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('control-sidebar');
+            const overlay = document.getElementById('mobile-drawer-overlay');
+            if (!sidebar || !overlay) return;
+
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Pengaturan Tema Desain PDF / Cetak
+        let currentPdfTheme = 'emerald';
+        const PDF_THEME_NAMES = {
+            emerald: 'Zamrud MI',
+            navy: 'Navy Eksekutif',
+            monochrome: 'Klasik Monokrom',
+            royal: 'Royal Akademik'
+        };
+
+        function setPdfTheme(themeKey) {
+            currentPdfTheme = themeKey;
+            const printableArea = document.getElementById('printable-area');
+            if (printableArea) {
+                printableArea.setAttribute('data-pdf-theme', themeKey);
+            }
+
+            // Perbarui status tombol tema di sidebar
+            document.querySelectorAll('#pdf-theme-selector .theme-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-theme') === themeKey;
+                if (isSelected) {
+                    btn.className = 'theme-btn active flex items-center gap-2 px-2.5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-[11px] font-bold text-emerald-900 transition cursor-pointer';
+                } else {
+                    btn.className = 'theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-[11px] font-semibold text-slate-700 transition cursor-pointer';
+                }
+            });
+
+            updatePaperPreviewStyle();
+        }
+
+        // Penanganan Logo Madrasah dari Web Resmi (dengan fallback SVG jika offline)
         function handleLogoLoadError(imgEl) {
             if (!imgEl) return;
             imgEl.classList.add('hidden');
@@ -608,6 +791,7 @@
                 const resetBtn = document.getElementById('btn-reset-logo');
 
                 if (imgEl) {
+                    imgEl.removeAttribute('crossorigin');
                     imgEl.src = e.target.result;
                     imgEl.classList.remove('hidden');
                 }
@@ -631,8 +815,9 @@
             if (resetBtn) resetBtn.classList.add('hidden');
             if (fallbackSvg) fallbackSvg.classList.add('hidden');
             if (imgEl) {
+                imgEl.setAttribute('crossorigin', 'anonymous');
                 imgEl.classList.remove('hidden');
-                imgEl.src = 'data:image/png;base64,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0p8zAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAM7O4SURBVHja7P17rG39ftf3vb+/3xjzPtdca+29n/085znHF8BxsJ3WNphbEVDbQLgEqkbQNMFGUUKAJmpLI9HQtGrzR9S0UtSmlFSqqjZp+SdRq6pIRErTEJqEkooSQqJAG5tjn+fZ13Wd99sYv9+3f/zGXGvvwwEb28f7XD4v+znrNucYv/Ebc61j+fl+5sfcHRERERERERERERERERERERERERERERERkQ/JFHAQEREREREREREREREREREREREREREREZEPTQEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERERERERERERERERERERkQ9OAQcREREREREREREREREREREREREREREREfngFHAQEREREREREREREREREREREREREREREZEPTgEHERERERERERERERERERERERERERERERH54BRwEBERERERERERERERERERERERERERERGRD04BBxERERERERERERERERERERERERERERER+eAUcBARERERERERERGRb0mvX79mNBpwOBxo25aLiwvcnbbN7HY7zODsbMrhcMDdsRgIZpDhuG/Y7DcslwuePn3KcDgEYLvdMhyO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';
+                imgEl.src = DEFAULT_LOGO_URL;
             }
         }
 
@@ -649,7 +834,10 @@
                     'upload': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
                     'search': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
                     'bar-chart-3': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
-                    'image': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'
+                    'image': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+                    'sliders-horizontal': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/></svg>',
+                    'arrow-up-down': '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>',
+                    'x': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
                 };
                 document.querySelectorAll('[data-lucide]').forEach(el => {
                     const iconName = el.getAttribute('data-lucide');
@@ -1001,7 +1189,8 @@
             }
             if (infoEl) {
                 const orientText = orientation === 'landscape' ? 'Landscape' : 'Portrait';
-                infoEl.textContent = `Format Cetak: ${size} ${orientText} (Auto-Fit 1 Lembar)`;
+                const themeLabel = PDF_THEME_NAMES[currentPdfTheme] || 'Zamrud MI';
+                infoEl.textContent = `Format Cetak: ${size} ${orientText} • Tema ${themeLabel}`;
             }
         }
 
@@ -1200,20 +1389,55 @@
             renderTableAndStats(kkm);
         }
 
+        function handleSortChange() {
+            const kkmInput = document.getElementById('kkm-input');
+            const kkm = (kkmInput ? parseFloat(kkmInput.value) : 75) || 75;
+            renderTableAndStats(kkm);
+        }
+
         function renderTableAndStats(kkm) {
             const searchEl = document.getElementById('search-student');
+            const sortEl = document.getElementById('sort-by-select');
+            const sortBadgeEl = document.getElementById('active-sort-badge');
             const showNisEl = document.getElementById('show-nis-col');
             const fitOnePageEl = document.getElementById('fit-one-page');
 
             const searchQuery = (searchEl ? searchEl.value : '').toLowerCase().trim();
+            const sortBy = sortEl ? sortEl.value : 'default';
             const showNis = showNisEl ? showNisEl.checked : false;
             const fitOnePage = fitOnePageEl ? fitOnePageEl.checked : true;
             const activeSubjects = subjectColumns.filter(s => s.active !== false);
 
-            const filteredStudents = parsedStudents.filter(st =>
+            let filteredStudents = parsedStudents.filter(st =>
                 st.nama.toLowerCase().includes(searchQuery) ||
                 String(st.nis).toLowerCase().includes(searchQuery)
             );
+
+            // Terapkan pengurutan berdasarkan pilihan filter
+            const sortLabels = {
+                'avg-desc': 'Rata-Rata Tertinggi',
+                'avg-asc': 'Rata-Rata Terendah',
+                'total-desc': 'Jumlah Nilai Tertinggi',
+                'total-asc': 'Jumlah Nilai Terendah',
+                'name-asc': 'Abjad Nama (A-Z)'
+            };
+
+            if (sortBy !== 'default') {
+                filteredStudents = [...filteredStudents].sort((a, b) => {
+                    if (sortBy === 'avg-desc') return b.avg - a.avg || b.total - a.total;
+                    if (sortBy === 'avg-asc') return a.avg - b.avg || a.total - b.total;
+                    if (sortBy === 'total-desc') return b.total - a.total || b.avg - a.avg;
+                    if (sortBy === 'total-asc') return a.total - b.total || a.avg - b.avg;
+                    if (sortBy === 'name-asc') return a.nama.localeCompare(b.nama, 'id');
+                    return 0;
+                });
+                if (sortBadgeEl) {
+                    sortBadgeEl.textContent = `• Urutan: ${sortLabels[sortBy] || ''}`;
+                    sortBadgeEl.classList.remove('hidden');
+                }
+            } else if (sortBadgeEl) {
+                sortBadgeEl.classList.add('hidden');
+            }
 
             const totalRows = filteredStudents.length;
             let cellPy = 'py-1.5';
@@ -1256,50 +1480,50 @@
             const headerRow = document.getElementById('table-header-row');
             if (headerRow) {
                 let thHtml = `
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center">No</th>
-                    <th class="border border-slate-300 px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center">L/P</th>
+                    <th class="th-main border px-1 ${cellPy} text-center">No</th>
+                    <th class="th-main border px-2 ${cellPy} text-left col-nama">Nama Siswa</th>
+                    <th class="th-main border px-1 ${cellPy} text-center">L/P</th>
                 `;
                 activeSubjects.forEach(subj => {
-                    thHtml += `<th class="border border-slate-300 px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
+                    thHtml += `<th class="th-main border px-0.5 ${cellPy} text-center leading-tight" title="${subj.fullName}">${subj.shortName}</th>`;
                 });
                 thHtml += `
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Jml</th>
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Rata</th>
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-emerald-100/80 text-emerald-950">% Nilai</th>
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-slate-200/70">Pred</th>
-                    <th class="border border-slate-300 px-1 ${cellPy} text-center bg-amber-100/80 text-amber-950">Rank</th>
+                    <th class="th-accent border px-1 ${cellPy} text-center">Jml</th>
+                    <th class="th-accent border px-1 ${cellPy} text-center">Rata</th>
+                    <th class="th-accent border px-1 ${cellPy} text-center">% Nilai</th>
+                    <th class="th-accent border px-1 ${cellPy} text-center">Pred</th>
+                    <th class="th-accent border px-1 ${cellPy} text-center">Rank</th>
                 `;
                 headerRow.innerHTML = thHtml;
             }
 
             const tbody = document.getElementById('table-body');
             if (tbody) {
-                tbody.className = `divide-y divide-slate-300 ${textSizeClass} text-slate-800`;
+                tbody.className = `divide-y divide-slate-200 ${textSizeClass} text-slate-800`;
                 let bodyHtml = '';
 
                 filteredStudents.forEach((st, idx) => {
-                    const rowBg = idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white';
+                    const displayNo = sortBy === 'default' ? st.no : (idx + 1);
                     const nisSub = (showNis && st.nis && st.nis !== '-')
                         ? `<span class="block text-[8.5px] text-slate-500 font-normal leading-none mt-0.5">NIS: ${st.nis}</span>`
                         : '';
 
-                    let rowHtml = `<tr class="${rowBg} hover:bg-emerald-50/40">
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-medium">${st.no}</td>
-                        <td class="border border-slate-300 px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
+                    let rowHtml = `<tr class="transition-colors">
+                        <td class="border px-1 ${cellPy} text-center font-medium text-slate-600">${displayNo}</td>
+                        <td class="border px-2 ${cellPy} font-medium text-slate-900 col-nama" title="${st.nama}">
                             <span class="block truncate">${st.nama}</span>${nisSub}
                         </td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${st.jk}</td>
+                        <td class="border px-1 ${cellPy} text-center text-slate-600">${st.jk}</td>
                     `;
 
                     activeSubjects.forEach(subj => {
                         const val = st.scores[subj.colIndex];
                         if (val === null || isNaN(val)) {
-                            rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
+                            rowHtml += `<td class="border px-0.5 ${cellPy} text-center text-slate-400">-</td>`;
                         } else {
                             const isBelow = val < kkm;
                             const cellCls = isBelow ? 'text-rose-600 font-bold bg-rose-50/70' : 'text-slate-800';
-                            rowHtml += `<td class="border border-slate-300 px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
+                            rowHtml += `<td class="border px-0.5 ${cellPy} text-center ${cellCls}">${Number.isInteger(val) ? val : val.toFixed(1)}</td>`;
                         }
                     });
 
@@ -1308,14 +1532,14 @@
                         : st.predikat === 'C' ? 'text-amber-700 font-bold'
                         : 'text-rose-600 font-bold';
 
-                    const rankCls = st.rank <= 3 ? 'bg-amber-50 font-extrabold text-amber-800' : 'font-semibold';
+                    const rankCls = st.rank <= 3 ? 'bg-amber-50/90 font-extrabold text-amber-800' : 'font-semibold text-slate-700';
 
                     rowHtml += `
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-bold bg-slate-50">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-semibold bg-slate-50">${st.avg.toFixed(1)}</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center font-bold text-emerald-800 bg-emerald-50/50">${st.percentage.toFixed(1)}%</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center ${rankCls}">${st.rank}</td>
+                        <td class="border px-1 ${cellPy} text-center font-bold">${Number.isInteger(st.total) ? st.total : st.total.toFixed(1)}</td>
+                        <td class="border px-1 ${cellPy} text-center font-semibold">${st.avg.toFixed(1)}</td>
+                        <td class="border px-1 ${cellPy} text-center font-bold">${st.percentage.toFixed(1)}%</td>
+                        <td class="border px-1 ${cellPy} text-center ${predBadge}">${st.predikat}</td>
+                        <td class="border px-1 ${cellPy} text-center ${rankCls}">${st.rank}</td>
                     </tr>`;
                     bodyHtml += rowHtml;
                 });
@@ -1344,18 +1568,18 @@
             const tfoot = document.getElementById('table-footer');
             if (tfoot) {
                 tfoot.innerHTML = `
-                    <tr class="bg-slate-100">
-                        <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
-                        ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
-                        <td class="border border-slate-300 px-1 ${cellPy} text-center text-emerald-800">${overallPct.toFixed(1)}%</td>
-                        <td colspan="2" class="border border-slate-300 px-1 ${cellPy} text-center">-</td>
+                    <tr class="tfoot-main">
+                        <td colspan="3" class="border px-2 ${cellPy} text-right uppercase">Rata-Rata Mapel</td>
+                        ${subjStats.map(s => `<td class="border px-0.5 ${cellPy} text-center">${s.avg.toFixed(1)}</td>`).join('')}
+                        <td class="border px-1 ${cellPy} text-center">${overallTotalAvg.toFixed(0)}</td>
+                        <td class="border px-1 ${cellPy} text-center">${overallAvg.toFixed(1)}</td>
+                        <td class="border px-1 ${cellPy} text-center">${overallPct.toFixed(1)}%</td>
+                        <td colspan="2" class="border px-1 ${cellPy} text-center">-</td>
                     </tr>
-                    <tr class="bg-emerald-50/80 text-emerald-950">
-                        <td colspan="3" class="border border-slate-300 px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
-                        ${subjStats.map(s => `<td class="border border-slate-300 px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
-                        <td colspan="5" class="border border-slate-300 px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
+                    <tr class="bg-slate-50 text-slate-800">
+                        <td colspan="3" class="border px-2 ${cellPy} text-right uppercase">% Ketuntasan Mapel</td>
+                        ${subjStats.map(s => `<td class="border px-0.5 ${cellPy} text-center">${s.tuntasPct.toFixed(0)}%</td>`).join('')}
+                        <td colspan="5" class="border px-2 ${cellPy} text-center font-semibold">KKM: ${kkm}</td>
                     </tr>
                 `;
             }
@@ -1522,6 +1746,7 @@
         }
 
         // Inisialisasi saat halaman dimuat
+        setPdfTheme('emerald');
         updatePaperPreviewStyle();
         updateSignaturePreview();
         updateHeaderSubtitle();
