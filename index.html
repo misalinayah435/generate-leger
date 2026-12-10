@@ -787,7 +787,7 @@
                                         <p class="font-medium leading-tight">Kepala Madrasah</p>
                                         <div class="h-14 sm:h-16 print:h-9"></div>
                                         <p id="sig-kepmad-nama" class="font-bold underline underline-offset-2 leading-tight">Kartini, S.Pd.I.</p>
-                                        <p id="sig-kepmad-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NIP. 197004182005012004</p>
+                                        <p id="sig-kepmad-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NIP 197004182005012004</p>
                                     </div>
 
                                     <!-- Bawah Kanan: Guru Kelas dengan Tempat Ciomas & Tanggal Cetak Otomatis -->
@@ -797,7 +797,7 @@
                                         <p class="leading-tight">&nbsp;</p>
                                         <div class="h-14 sm:h-16 print:h-9"></div>
                                         <p id="sig-guru-nama" class="font-bold underline underline-offset-2 leading-tight">..........................................</p>
-                                        <p id="sig-guru-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NUPTK. -</p>
+                                        <p id="sig-guru-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NUPTK -</p>
                                     </div>
                                 </div>
                             </div>
@@ -1072,7 +1072,7 @@
             showToast(`Wali Kelas ${kelas} (${namaGuru}) diterapkan.`, 'success');
         }
 
-        // Perbarui Pratinjau Nama & Nomor Identitas Kepala Madrasah dan Guru Kelas
+        // Perbarui Pratinjau Nama & Nomor Identitas Kepala Madrasah dan Guru Kelas (Tanpa titik setelah jenis identitas)
         function updateSignaturePreview() {
             const kepmadNama = document.getElementById('kepmad-nama').value.trim() || 'Kartini, S.Pd.I.';
             const kepmadIdType = document.getElementById('kepmad-id-type').value || 'NIP';
@@ -1083,10 +1083,10 @@
             const guruNip = document.getElementById('guru-nip').value.trim();
 
             document.getElementById('sig-kepmad-nama').textContent = kepmadNama;
-            document.getElementById('sig-kepmad-nip').textContent = kepmadNip ? `${kepmadIdType}. ${kepmadNip}` : `${kepmadIdType}. -`;
+            document.getElementById('sig-kepmad-nip').textContent = kepmadNip ? `${kepmadIdType} ${kepmadNip}` : `${kepmadIdType} -`;
 
             document.getElementById('sig-guru-nama').textContent = guruNama;
-            document.getElementById('sig-guru-nip').textContent = guruNip ? `${guruIdType}. ${guruNip}` : `${guruIdType}. -`;
+            document.getElementById('sig-guru-nip').textContent = guruNip ? `${guruIdType} ${guruNip}` : `${guruIdType} -`;
         }
 
         // Notifikasi Toast
