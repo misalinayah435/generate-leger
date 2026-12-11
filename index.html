@@ -231,55 +231,55 @@
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
-            /* Mode Paksa 1 Halaman Penuh (Kompresi presisi tinggi baris, kop, dan tanda tangan) */
+            /* Mode Paksa 1 Halaman Penuh (Kompresi presisi tinggi baris, kop, dan tanda tangan agar tanda tangan tidak terlempar ke halaman 2) */
             body.print-mode-1page #printable-area .kop-divider {
-                padding-bottom: 3px !important;
-                margin-bottom: 4px !important;
+                padding-bottom: 2px !important;
+                margin-bottom: 3px !important;
             }
             body.print-mode-1page #kemenag-logo-img,
             body.print-mode-1page #kemenag-logo-fallback,
             body.print-mode-1page #school-logo-img,
             body.print-mode-1page #school-logo-fallback {
-                width: 44px !important;
-                height: 44px !important;
+                width: 40px !important;
+                height: 40px !important;
             }
             body.print-mode-1page #leger-school-name {
-                font-size: 10pt !important;
+                font-size: 9.5pt !important;
             }
             body.print-mode-1page #leger-title {
-                font-size: 9.5pt !important;
+                font-size: 9pt !important;
                 margin-top: 0 !important;
             }
             body.print-mode-1page #leger-subtitle {
-                font-size: 7.5pt !important;
+                font-size: 7pt !important;
                 margin-top: 0 !important;
             }
             body.print-mode-1page #leger-table th {
-                padding-top: 2px !important;
-                padding-bottom: 2px !important;
-                font-size: 7pt !important;
-            }
-            body.print-mode-1page #leger-table td {
-                padding-top: 1px !important;
-                padding-bottom: 1px !important;
-                line-height: 1.05 !important;
-                font-size: 7.2pt !important;
-            }
-            body.print-mode-1page #leger-table tfoot td {
                 padding-top: 1.5px !important;
                 padding-bottom: 1.5px !important;
+                font-size: 6.8pt !important;
+            }
+            body.print-mode-1page #leger-table td {
+                padding-top: 0.8px !important;
+                padding-bottom: 0.8px !important;
+                line-height: 1.02 !important;
                 font-size: 7pt !important;
             }
+            body.print-mode-1page #leger-table tfoot td {
+                padding-top: 1px !important;
+                padding-bottom: 1px !important;
+                font-size: 6.8pt !important;
+            }
             body.print-mode-1page #footer-signature-wrapper {
-                margin-top: 3px !important;
-                padding-top: 2px !important;
+                margin-top: 2px !important;
+                padding-top: 1px !important;
             }
             body.print-mode-1page #signature-block {
-                margin-top: 3px !important;
-                font-size: 7.5pt !important;
+                margin-top: 2px !important;
+                font-size: 7.2pt !important;
             }
             body.print-mode-1page .sig-spacer {
-                height: 26px !important;
+                height: 22px !important;
             }
             /* Mode 2 Halaman (Longgar & Spasi Lega) */
             body.print-mode-2page #leger-table td {
@@ -456,6 +456,10 @@
                                 <span class="text-xs font-medium text-slate-700">Tampilkan Sub-baris NIS</span>
                                 <input type="checkbox" id="show-nis-col" onchange="recalculateAll()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
                             </label>
+                            <label class="flex items-center justify-between bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl cursor-pointer select-none">
+                                <span class="text-xs font-medium text-slate-700">Kapitalisasi Nama (HURUF BESAR)</span>
+                                <input type="checkbox" id="uppercase-names" checked onchange="recalculateAll()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                            </label>
                         </div>
                     </details>
                 </div>
@@ -529,11 +533,11 @@
                         <label class="block text-[11px] font-medium text-slate-600 mb-1">Pilih Wali Kelas</label>
                         <select id="wali-kelas-preset" onchange="applyWaliKelasPreset()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs font-medium bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
                             <option value="">-- Pilih Kelas / Guru --</option>
-                            <option value="I.|Siswanti Septiana, S.Pd.I.|5250762665300003|NUPTK">Kelas I - Siswanti Septiana, S.Pd.I.</option>
+                            <option value="I|Siswanti Septiana, S.Pd.I.|5250762665300003|NUPTK">Kelas I - Siswanti Septiana, S.Pd.I.</option>
                             <option value="II.A|Meliana Yulianti, S.Pd.|20229885187001|PegID">Kelas II.A - Meliana Yulianti, S.Pd.</option>
                             <option value="II.B|Jajang Rahmat, S.Pd.I|0856758660200022|NUPTK">Kelas II.B - Jajang Rahmat, S.Pd.I</option>
-                            <option value="III.|Suhemi, S.Hum.|9949757660300002|NUPTK">Kelas III - Suhemi, S.Hum.</option>
-                            <option value="IV.|Abdul Majid, S.Pd.I.|2045753656200013|NUPTK">Kelas IV - Abdul Majid, S.Pd.I.</option>
+                            <option value="III|Suhemi, S.Hum.|9949757660300002|NUPTK">Kelas III - Suhemi, S.Hum.</option>
+                            <option value="IV|Abdul Majid, S.Pd.I.|2045753656200013|NUPTK">Kelas IV - Abdul Majid, S.Pd.I.</option>
                             <option value="V.A|Abdul Qosim Junaedi, S.Pd.|8463750652200012|NUPTK">Kelas V.A - Abdul Qosim Junaedi, S.Pd.</option>
                             <option value="V.B|Siti Zubaidah, S.Pd.I.|20229885180001|PegID">Kelas V.B - Siti Zubaidah, S.Pd.I.</option>
                             <option value="VI.A|Mulyadi, S.Pd.I.|5549752653110022|NUPTK">Kelas VI.A - Mulyadi, S.Pd.I.</option>
@@ -778,13 +782,13 @@
                                 <!-- Logo Kiri: Kementerian Agama RI -->
                                 <div class="w-16 h-16 sm:w-20 sm:h-20 print:w-16 print:h-16 shrink-0 flex items-center justify-center">
                                     <img id="kemenag-logo-img" src="https://pip.misalinayah.sch.id/kemenag.png" alt="Logo Kementerian Agama" class="w-full h-full object-contain" onerror="handleKemenagLoadError(this)" />
-                                    <svg id="kemenag-logo-fallback" viewBox="0 0 200 200" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Kemenag RI">
-                                        <polygon points="100,12 188,100 100,188 12,100" fill="#059669" stroke="#064E3B" stroke-width="6"/>
-                                        <polygon points="100,24 176,100 100,176 24,100" fill="none" stroke="#FBBF24" stroke-width="3"/>
-                                        <polygon points="100,45 106,63 125,63 110,74 115,92 100,81 85,92 90,74 75,63 94,63" fill="#FBBF24"/>
-                                        <rect x="65" y="102" width="70" height="32" rx="3" fill="#FFFFFF" stroke="#064E3B" stroke-width="2.5"/>
-                                        <line x1="100" y1="102" x2="100" y2="134" stroke="#064E3B" stroke-width="2"/>
-                                        <text x="100" y="152" font-family="Arial, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">IKHLAS BERAMAL</text>
+                                    <svg id="kemenag-logo-fallback" viewBox="0 0 220 220" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Kemenag RI">
+                                        <polygon points="110,10 210,110 110,210 10,110" fill="#047857" stroke="#064E3B" stroke-width="6"/>
+                                        <polygon points="110,22 198,110 110,198 22,110" fill="none" stroke="#FBBF24" stroke-width="3.5"/>
+                                        <polygon points="110,42 117,63 139,63 121,76 128,97 110,84 92,97 99,76 81,63 103,63" fill="#FBBF24"/>
+                                        <rect x="70" y="106" width="80" height="36" rx="4" fill="#FFFFFF" stroke="#064E3B" stroke-width="3"/>
+                                        <line x1="110" y1="106" x2="110" y2="142" stroke="#064E3B" stroke-width="2.5"/>
+                                        <text x="110" y="162" font-family="Arial, sans-serif" font-size="12" font-weight="900" fill="#FBBF24" text-anchor="middle">IKHLAS BERAMAL</text>
                                     </svg>
                                 </div>
 
@@ -960,7 +964,7 @@
             "MULOK": { code: "MULOK", fullName: "Muatan Lokal" },
             "MUATAN LOKAL": { code: "MULOK", fullName: "Muatan Lokal" }
         };
-        // Konfigurasi Kertas & Orientasi Dinamis + Mode Halaman Cetak (1 Halaman / 2 Halaman / Otomatis)
+        // Fungsi Paksa 1 Halaman Penuh (Kompresi tinggi baris & jarak kop agar 27-35 siswa + tanda tangan muat utuh di 1 lembar)
         function applyPrintPageMode() {
             const modeEl = document.getElementById('page-fit-mode');
             const mode = modeEl ? modeEl.value : 'auto';
@@ -1746,6 +1750,8 @@
         function renderLegerTable(searchQuery = '') {
             const kkm = parseFloat(document.getElementById('kkm-input').value) || 75;
             const showNis = document.getElementById('show-nis-col').checked;
+            const uppercaseNamesEl = document.getElementById('uppercase-names');
+            const useUppercaseNames = uppercaseNamesEl ? uppercaseNamesEl.checked : true;
             const activeSubjects = detectedSubjects.filter(s => s.enabled);
 
             const colgroup = document.getElementById('table-colgroup');
@@ -1835,6 +1841,7 @@
             let bodyHtml = '';
             filteredStudents.forEach((student, displayIdx) => {
                 const isBelowKkmAvg = student.avg < kkm;
+                const displayNama = useUppercaseNames ? student.nama.toUpperCase() : student.nama;
                 const rankBadge = student.rank === 1
                     ? 'bg-amber-100 text-amber-900 font-extrabold border border-amber-300'
                     : (student.rank <= 3 ? 'bg-slate-100 text-slate-800 font-bold' : 'text-slate-700 font-semibold');
@@ -1842,8 +1849,8 @@
                 bodyHtml += `<tr class="transition-colors">`;
                 bodyHtml += `<td class="${cellPy} px-0.5 text-center text-slate-500 border">${displayIdx + 1}</td>`;
                 bodyHtml += `
-                    <td class="col-nama ${cellPy} px-1.5 font-medium text-slate-900 border" title="${student.nama}${student.nis !== '-' ? ' (NIS: ' + student.nis + ')' : ''}">
-                        <span>${student.nama}</span>
+                    <td class="col-nama ${cellPy} px-1.5 font-medium text-slate-900 border" title="${displayNama}${student.nis !== '-' ? ' (NIS: ' + student.nis + ')' : ''}">
+                        <span>${displayNama}</span>
                         ${showNis && student.nis !== '-' ? `<span class="text-[8.5px] text-slate-400 ml-1">(${student.nis})</span>` : ''}
                     </td>
                 `;
@@ -1911,7 +1918,7 @@
 
             // Baris % Ketuntasan per Mapel
             footerHtml += `<tr class="bg-slate-50 text-slate-700">`;
-            footerHtml += `<td colspan="3" class="py-1 px-1.5 text-right uppercase text-[9.5px] border">% Tuntas (≥${kkm})</td>`;
+            footerHtml += `<td colspan="3" class="py-1 px-1.5 text-right uppercase text-[9.5px] border">% Tuntas (KKM ${kkm})</td>`;
 
             let totalTuntasAll = 0;
             let totalCellsAll = 0;
@@ -2081,6 +2088,63 @@
             applyPrintPageMode();
             window.print();
         }
+
+        // Penanganan Gagal Muat Logo Kemenag & Logo Madrasah dengan Fallback Otomatis
+        function handleKemenagLoadError(imgEl) {
+            if (!imgEl.dataset.retried) {
+                imgEl.dataset.retried = 'true';
+                imgEl.src = DEFAULT_KEMENAG_URL + '?v=' + Date.now();
+                return;
+            }
+            imgEl.classList.add('hidden');
+            const fallback = document.getElementById('kemenag-logo-fallback');
+            if (fallback) fallback.classList.remove('hidden');
+        }
+
+        function handleLogoLoadError(imgEl) {
+            if (!imgEl.dataset.retried) {
+                imgEl.dataset.retried = 'true';
+                imgEl.src = DEFAULT_LOGO_URL + '?v=' + Date.now();
+                return;
+            }
+            imgEl.classList.add('hidden');
+            const fallback = document.getElementById('school-logo-fallback');
+            if (fallback) fallback.classList.remove('hidden');
+        }
+
+        // Toggle Panel Pengaturan Kiri (Desktop & Mobile)
+        function toggleControlSidebar() {
+            const isDesktop = window.innerWidth >= 1024;
+            const sidebar = document.getElementById('control-sidebar');
+            const preview = document.getElementById('preview-section');
+
+            if (isDesktop) {
+                isDesktopSidebarHidden = !isDesktopSidebarHidden;
+                if (isDesktopSidebarHidden) {
+                    sidebar.classList.add('lg:hidden');
+                    preview.classList.remove('lg:col-span-9');
+                    preview.classList.add('lg:col-span-12');
+                } else {
+                    sidebar.classList.remove('lg:hidden');
+                    preview.classList.remove('lg:col-span-12');
+                    preview.classList.add('lg:col-span-9');
+                }
+                syncSidebarToggleUI();
+            } else {
+                const isClosed = sidebar.classList.contains('-translate-x-full');
+                toggleMobileSidebar(isClosed);
+            }
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            setAutomaticIndonesianDate();
+            updateSignaturePreview();
+            applyPrintPageMode();
+            syncSidebarToggleUI();
+            window.addEventListener('resize', syncSidebarToggleUI);
+            lucide.createIcons();
+        });
     </script>
 </body>
 </html>
