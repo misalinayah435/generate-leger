@@ -231,6 +231,65 @@
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
+            /* Mode Paksa 1 Halaman Penuh (Kompresi presisi tinggi baris, kop, dan tanda tangan) */
+            body.print-mode-1page #printable-area .kop-divider {
+                padding-bottom: 3px !important;
+                margin-bottom: 4px !important;
+            }
+            body.print-mode-1page #kemenag-logo-img,
+            body.print-mode-1page #kemenag-logo-fallback,
+            body.print-mode-1page #school-logo-img,
+            body.print-mode-1page #school-logo-fallback {
+                width: 44px !important;
+                height: 44px !important;
+            }
+            body.print-mode-1page #leger-school-name {
+                font-size: 10pt !important;
+            }
+            body.print-mode-1page #leger-title {
+                font-size: 9.5pt !important;
+                margin-top: 0 !important;
+            }
+            body.print-mode-1page #leger-subtitle {
+                font-size: 7.5pt !important;
+                margin-top: 0 !important;
+            }
+            body.print-mode-1page #leger-table th {
+                padding-top: 2px !important;
+                padding-bottom: 2px !important;
+                font-size: 7pt !important;
+            }
+            body.print-mode-1page #leger-table td {
+                padding-top: 1px !important;
+                padding-bottom: 1px !important;
+                line-height: 1.05 !important;
+                font-size: 7.2pt !important;
+            }
+            body.print-mode-1page #leger-table tfoot td {
+                padding-top: 1.5px !important;
+                padding-bottom: 1.5px !important;
+                font-size: 7pt !important;
+            }
+            body.print-mode-1page #footer-signature-wrapper {
+                margin-top: 3px !important;
+                padding-top: 2px !important;
+            }
+            body.print-mode-1page #signature-block {
+                margin-top: 3px !important;
+                font-size: 7.5pt !important;
+            }
+            body.print-mode-1page .sig-spacer {
+                height: 26px !important;
+            }
+            /* Mode 2 Halaman (Longgar & Spasi Lega) */
+            body.print-mode-2page #leger-table td {
+                padding-top: 4px !important;
+                padding-bottom: 4px !important;
+                font-size: 8.5pt !important;
+            }
+            body.print-mode-2page #signature-block {
+                margin-top: 14px !important;
+            }
         }
         /* Custom Scrollbar halus */
         .custom-scrollbar::-webkit-scrollbar {
@@ -376,6 +435,16 @@
                         </div>
                     </div>
 
+                    <!-- Pilihan Mode Halaman Cetak (Otomatis / 1 Halaman / 2 Halaman) -->
+                    <div class="pt-1 border-t border-slate-100">
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Target Halaman Cetak</label>
+                        <select id="page-fit-mode" onchange="applyPrintPageMode()" class="w-full bg-emerald-50/70 border border-emerald-200 text-emerald-950 text-xs font-bold rounded-lg px-2.5 py-2 outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                            <option value="auto" selected>Otomatis (1 Hal. jika ≤ 35 Siswa)</option>
+                            <option value="1page">Paksa 1 Halaman Penuh (Kompak)</option>
+                            <option value="2page">2 Halaman (Spasi Lebih Lega)</option>
+                        </select>
+                    </div>
+
                     <!-- Opsi Lanjutan Tata Letak (Disembunyikan agar ringkas, klik untuk membuka) -->
                     <details class="group pt-1 border-t border-slate-100">
                         <summary class="flex items-center justify-between text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer list-none py-1 select-none">
@@ -383,10 +452,6 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="space-y-1.5 pt-2">
-                            <label class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200/80 px-3 py-2 rounded-xl cursor-pointer select-none">
-                                <span class="text-xs font-medium text-emerald-950">Muat 1 Lembar Penuh</span>
-                                <input type="checkbox" id="fit-one-page" checked onchange="recalculateAll()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-                            </label>
                             <label class="flex items-center justify-between bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl cursor-pointer select-none">
                                 <span class="text-xs font-medium text-slate-700">Tampilkan Sub-baris NIS</span>
                                 <input type="checkbox" id="show-nis-col" onchange="recalculateAll()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
@@ -766,7 +831,7 @@
                             </div>
 
                             <!-- Keterangan & Blok Tanda Tangan Resmi -->
-                            <div class="mt-3 pt-2 text-[11px] text-slate-700 print:mt-1.5 print:pt-1">
+                            <div id="footer-signature-wrapper" class="mt-3 pt-2 text-[11px] text-slate-700 print:mt-1.5 print:pt-1">
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-600 print:text-[7.5pt]">
                                     <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                                         <span class="font-bold text-slate-800">Keterangan:</span>
@@ -785,7 +850,7 @@
                                         <p class="leading-tight">&nbsp;</p>
                                         <p class="font-medium leading-tight">Mengetahui,</p>
                                         <p class="font-medium leading-tight">Kepala Madrasah</p>
-                                        <div class="h-14 sm:h-16 print:h-9"></div>
+                                        <div class="sig-spacer h-14 sm:h-16 print:h-9"></div>
                                         <p id="sig-kepmad-nama" class="font-bold underline underline-offset-2 leading-tight">Kartini, S.Pd.I.</p>
                                         <p id="sig-kepmad-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NIP 197004182005012004</p>
                                     </div>
@@ -795,7 +860,7 @@
                                         <p id="sig-tempat-tanggal" class="font-medium leading-tight">Ciomas, 10 Desember 2026</p>
                                         <p id="sig-guru-jabatan" class="font-medium leading-tight">Guru Kelas</p>
                                         <p class="leading-tight">&nbsp;</p>
-                                        <div class="h-14 sm:h-16 print:h-9"></div>
+                                        <div class="sig-spacer h-14 sm:h-16 print:h-9"></div>
                                         <p id="sig-guru-nama" class="font-bold underline underline-offset-2 leading-tight">..........................................</p>
                                         <p id="sig-guru-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NUPTK -</p>
                                     </div>
@@ -895,67 +960,67 @@
             "MULOK": { code: "MULOK", fullName: "Muatan Lokal" },
             "MUATAN LOKAL": { code: "MULOK", fullName: "Muatan Lokal" }
         };
+        // Konfigurasi Kertas & Orientasi Dinamis + Mode Halaman Cetak (1 Halaman / 2 Halaman / Otomatis)
+        function applyPrintPageMode() {
+            const modeEl = document.getElementById('page-fit-mode');
+            const mode = modeEl ? modeEl.value : 'auto';
+            const studentCount = parsedStudents.length;
 
-        // Inisialisasi ikon Lucide & Tanggal Otomatis
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            updatePaperPreviewStyle();
-            setAutomaticIndonesianDate();
-            updateSignaturePreview();
-            syncSidebarToggleUI();
-        });
+            document.body.classList.remove('print-mode-1page', 'print-mode-2page');
 
-        window.addEventListener('resize', () => {
-            syncSidebarToggleUI();
-        });
-
-        // Penanganan Logo Madrasah & Kemenag dari Web Resmi (dengan fallback SVG jika offline/terblokir)
-        function handleKemenagLoadError(imgEl) {
-            if (!imgEl) return;
-            if (!imgEl.dataset.retried) {
-                imgEl.dataset.retried = 'true';
-                imgEl.src = DEFAULT_KEMENAG_URL + '?v=' + Date.now();
-                return;
+            let effectiveMode = mode;
+            if (mode === 'auto') {
+                effectiveMode = studentCount <= 35 ? '1page' : '2page';
             }
-            imgEl.classList.add('hidden');
-            const fallbackSvg = document.getElementById('kemenag-logo-fallback');
-            if (fallbackSvg) fallbackSvg.classList.remove('hidden');
-        }
 
-        function handleLogoLoadError(imgEl) {
-            if (!imgEl) return;
-            // Coba muat ulang sekali dengan cache-buster jika gagal pertama kali
-            if (!imgEl.dataset.retried) {
-                imgEl.dataset.retried = 'true';
-                imgEl.src = DEFAULT_LOGO_URL + '?v=' + Date.now();
-                return;
-            }
-            imgEl.classList.add('hidden');
-            const fallbackSvg = document.getElementById('school-logo-fallback');
-            if (fallbackSvg) fallbackSvg.classList.remove('hidden');
-        }
-
-        // Toggle Panel Pengaturan Kiri (Desktop Collapse / Mobile Drawer)
-        function toggleControlSidebar() {
-            const isDesktop = window.innerWidth >= 1024;
-            if (isDesktop) {
-                isDesktopSidebarHidden = !isDesktopSidebarHidden;
-                const sidebar = document.getElementById('control-sidebar');
-                const preview = document.getElementById('preview-section');
-                if (isDesktopSidebarHidden) {
-                    sidebar.classList.add('lg:hidden');
-                    preview.classList.remove('lg:col-span-9');
-                    preview.classList.add('lg:col-span-12');
-                } else {
-                    sidebar.classList.remove('lg:hidden');
-                    preview.classList.remove('lg:col-span-12');
-                    preview.classList.add('lg:col-span-9');
-                }
-                syncSidebarToggleUI();
+            if (effectiveMode === '1page') {
+                document.body.classList.add('print-mode-1page');
             } else {
-                const sidebar = document.getElementById('control-sidebar');
-                const isOpen = !sidebar.classList.contains('-translate-x-full');
-                toggleMobileSidebar(!isOpen);
+                document.body.classList.add('print-mode-2page');
+            }
+
+            updatePaperPreviewStyle();
+        }
+
+        function updatePaperPreviewStyle() {
+            const size = document.getElementById('paper-size').value;
+            const orientation = document.getElementById('paper-orientation').value;
+            const modeEl = document.getElementById('page-fit-mode');
+            const mode = modeEl ? modeEl.value : 'auto';
+            const styleTag = document.getElementById('dynamic-print-style');
+            const infoBadge = document.getElementById('print-paper-info');
+
+            const themeNames = {
+                emerald: 'Zamrud MI',
+                navy: 'Navy Eksekutif',
+                monochrome: 'Klasik Monokrom',
+                royal: 'Royal Akademik'
+            };
+
+            const is1Page = document.body.classList.contains('print-mode-1page');
+            const pageMargin = is1Page ? '3.5mm 5mm' : '6mm 7mm';
+
+            let cssSize = '';
+            if (size === 'F4') {
+                cssSize = orientation === 'landscape' ? '330mm 215mm' : '215mm 330mm';
+            } else {
+                cssSize = `${size} ${orientation}`;
+            }
+
+            styleTag.innerHTML = `
+                @page {
+                    size: ${cssSize};
+                    margin: ${pageMargin};
+                }
+            `;
+
+            if (infoBadge) {
+                const orientLabel = orientation === 'landscape' ? 'Landscape' : 'Portrait';
+                const themeLabel = themeNames[currentPdfTheme] || 'Zamrud MI';
+                const pageLabel = mode === '1page'
+                    ? '1 Halaman'
+                    : (mode === '2page' ? '2 Halaman' : (is1Page ? 'Auto: 1 Hal.' : 'Auto: 2 Hal.'));
+                infoBadge.textContent = `Format Cetak: ${size} ${orientLabel} (${pageLabel}) • Tema ${themeLabel}`;
             }
         }
 
@@ -1674,6 +1739,7 @@
 
             renderLegerTable(document.getElementById('search-student').value);
             updateCharts(activeSubjects, kkm);
+            applyPrintPageMode();
         }
 
         // Render Tabel Utama dengan Proporsi Kolom Presisi & Tema Profesional
@@ -2012,7 +2078,7 @@
                 showToast('Silakan unggah file Excel terlebih dahulu sebelum mencetak.', 'error');
                 return;
             }
-            updatePaperPreviewStyle();
+            applyPrintPageMode();
             window.print();
         }
     </script>
