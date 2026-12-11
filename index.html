@@ -435,16 +435,6 @@
                         </div>
                     </div>
 
-                    <!-- Pilihan Mode Halaman Cetak (Otomatis / 1 Halaman / 2 Halaman) -->
-                    <div class="pt-1 border-t border-slate-100">
-                        <label class="block text-[11px] font-medium text-slate-600 mb-1">Target Halaman Cetak</label>
-                        <select id="page-fit-mode" onchange="applyPrintPageMode()" class="w-full bg-emerald-50/70 border border-emerald-200 text-emerald-950 text-xs font-bold rounded-lg px-2.5 py-2 outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
-                            <option value="auto" selected>Otomatis (1 Hal. jika ≤ 35 Siswa)</option>
-                            <option value="1page">Paksa 1 Halaman Penuh (Kompak)</option>
-                            <option value="2page">2 Halaman (Spasi Lebih Lega)</option>
-                        </select>
-                    </div>
-
                     <!-- Opsi Lanjutan Tata Letak (Disembunyikan agar ringkas, klik untuk membuka) -->
                     <details class="group pt-1 border-t border-slate-100">
                         <summary class="flex items-center justify-between text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer list-none py-1 select-none">
@@ -964,20 +954,12 @@
             "MULOK": { code: "MULOK", fullName: "Muatan Lokal" },
             "MUATAN LOKAL": { code: "MULOK", fullName: "Muatan Lokal" }
         };
-        // Fungsi Paksa 1 Halaman Penuh (Kompresi tinggi baris & jarak kop agar 27-35 siswa + tanda tangan muat utuh di 1 lembar)
+        // Penyesuaian otomatis jumlah halaman cetak berdasarkan jumlah siswa
         function applyPrintPageMode() {
-            const modeEl = document.getElementById('page-fit-mode');
-            const mode = modeEl ? modeEl.value : 'auto';
             const studentCount = parsedStudents.length;
-
             document.body.classList.remove('print-mode-1page', 'print-mode-2page');
 
-            let effectiveMode = mode;
-            if (mode === 'auto') {
-                effectiveMode = studentCount <= 35 ? '1page' : '2page';
-            }
-
-            if (effectiveMode === '1page') {
+            if (studentCount <= 35) {
                 document.body.classList.add('print-mode-1page');
             } else {
                 document.body.classList.add('print-mode-2page');
@@ -989,8 +971,6 @@
         function updatePaperPreviewStyle() {
             const size = document.getElementById('paper-size').value;
             const orientation = document.getElementById('paper-orientation').value;
-            const modeEl = document.getElementById('page-fit-mode');
-            const mode = modeEl ? modeEl.value : 'auto';
             const styleTag = document.getElementById('dynamic-print-style');
             const infoBadge = document.getElementById('print-paper-info');
 
@@ -1021,10 +1001,7 @@
             if (infoBadge) {
                 const orientLabel = orientation === 'landscape' ? 'Landscape' : 'Portrait';
                 const themeLabel = themeNames[currentPdfTheme] || 'Zamrud MI';
-                const pageLabel = mode === '1page'
-                    ? '1 Halaman'
-                    : (mode === '2page' ? '2 Halaman' : (is1Page ? 'Auto: 1 Hal.' : 'Auto: 2 Hal.'));
-                infoBadge.textContent = `Format Cetak: ${size} ${orientLabel} (${pageLabel}) • Tema ${themeLabel}`;
+                infoBadge.textContent = `Format Cetak: ${size} ${orientLabel} • Tema ${themeLabel}`;
             }
         }
 
@@ -1267,6 +1244,9 @@
                 royal: 'Royal Akademik'
             };
 
+            const is1Page = document.body.classList.contains('print-mode-1page');
+            const pageMargin = is1Page ? '3.5mm 5mm' : '6mm 7mm';
+
             let cssSize = '';
             if (size === 'F4') {
                 cssSize = orientation === 'landscape' ? '330mm 215mm' : '215mm 330mm';
@@ -1277,7 +1257,7 @@
             styleTag.innerHTML = `
                 @page {
                     size: ${cssSize};
-                    margin: 5mm 6mm;
+                    margin: ${pageMargin};
                 }
             `;
 
