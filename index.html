@@ -752,7 +752,7 @@
                                 <table id="leger-table" class="w-full text-left border-collapse">
                                     <colgroup id="table-colgroup"></colgroup>
                                     <thead>
-                                        <tr id="table-header-row" class="text-[10px] font-bold uppercase tracking-tight">
+                                        <tr id="table-header-row" class="text-[10px] font-bold tracking-tight">
                                             <!-- Header dinamis -->
                                         </tr>
                                     </thead>
@@ -819,6 +819,82 @@
         const DEFAULT_LOGO_URL = 'https://pip.misalinayah.sch.id/logomi.png';
         const DEFAULT_KEMENAG_URL = 'https://pip.misalinayah.sch.id/kemenag.png';
         let isDesktopSidebarHidden = false;
+
+        // Kamus Kode Mapel Resmi MI Al-Inayah & Padanan Nama Lengkapnya
+        const SUBJECT_CODE_DICTIONARY = {
+            "QH": { code: "QH", fullName: "Al Qur'an Hadits" },
+            "AL-QUR'AN HADIS": { code: "QH", fullName: "Al Qur'an Hadits" },
+            "AL QUR'AN HADITS": { code: "QH", fullName: "Al Qur'an Hadits" },
+            "QURAN HADITS": { code: "QH", fullName: "Al Qur'an Hadits" },
+            "AL QURAN HADITS": { code: "QH", fullName: "Al Qur'an Hadits" },
+
+            "AA": { code: "AA", fullName: "Aqidah Akhlak" },
+            "AQIDAH AKHLAK": { code: "AA", fullName: "Aqidah Akhlak" },
+            "AKIDAH AKHLAK": { code: "AA", fullName: "Aqidah Akhlak" },
+            "AQIDSAH AKHLAK": { code: "AA", fullName: "Aqidah Akhlak" },
+
+            "FIK": { code: "FIK", fullName: "Fiqih" },
+            "FIQIH": { code: "FIK", fullName: "Fiqih" },
+            "FIKIH": { code: "FIK", fullName: "Fiqih" },
+
+            "SKI": { code: "SKI", fullName: "Sejarah Kebudayaan Islam" },
+            "SEJARAH KEBUDAYAAN ISLAM": { code: "SKI", fullName: "Sejarah Kebudayaan Islam" },
+
+            "BA": { code: "BA", fullName: "Bahasa Arab" },
+            "B.ARB": { code: "BA", fullName: "Bahasa Arab" },
+            "BAHASA ARAB": { code: "BA", fullName: "Bahasa Arab" },
+
+            "PP": { code: "PP", fullName: "Pend. Pancasila" },
+            "PPKN": { code: "PP", fullName: "Pend. Pancasila" },
+            "PEND. PANCASILA": { code: "PP", fullName: "Pend. Pancasila" },
+            "PENDIDIKAN PANCASILA": { code: "PP", fullName: "Pend. Pancasila" },
+            "PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN": { code: "PP", fullName: "Pend. Pancasila" },
+
+            "BINDO": { code: "BIndo", fullName: "Bahasa Indonesia" },
+            "B.IND": { code: "BIndo", fullName: "Bahasa Indonesia" },
+            "B.INDO": { code: "BIndo", fullName: "Bahasa Indonesia" },
+            "BAHASA INDONESIA": { code: "BIndo", fullName: "Bahasa Indonesia" },
+
+            "MTK": { code: "MTK", fullName: "Matematika" },
+            "MATEMATIKA": { code: "MTK", fullName: "Matematika" },
+
+            "IPAS": { code: "IPAS", fullName: "IPAS" },
+            "ILMU PENGETAHUAN ALAM DAN SOSIAL": { code: "IPAS", fullName: "IPAS" },
+            "IPA": { code: "IPA", fullName: "Ilmu Pengetahuan Alam" },
+            "ILMU PENGETAHUAN ALAM": { code: "IPA", fullName: "Ilmu Pengetahuan Alam" },
+            "IPS": { code: "IPS", fullName: "Ilmu Pengetahuan Sosial" },
+            "ILMU PENGETAHUAN SOSIAL": { code: "IPS", fullName: "Ilmu Pengetahuan Sosial" },
+
+            "PJOK": { code: "PJOK", fullName: "PJOK" },
+            "PENDIDIKAN JASMANI OLAHRAGA DAN KESEHATAN": { code: "PJOK", fullName: "PJOK" },
+            "PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN": { code: "PJOK", fullName: "PJOK" },
+
+            "SBP": { code: "SBP", fullName: "SBP" },
+            "SBDP": { code: "SBP", fullName: "SBP" },
+            "SENI BUDAYA DAN PRAKARYA": { code: "SBP", fullName: "SBP" },
+            "SENI DAN BUDAYA": { code: "SBP", fullName: "SBP" },
+            "SENI RUPA": { code: "SBP", fullName: "Seni Rupa" },
+
+            "BING": { code: "Bing", fullName: "Bahasa Inggris" },
+            "B.ING": { code: "Bing", fullName: "Bahasa Inggris" },
+            "BAHASA INGGRIS": { code: "Bing", fullName: "Bahasa Inggris" },
+
+            "BASD": { code: "Basd", fullName: "Bahasa Sunda" },
+            "B.SND": { code: "Basd", fullName: "Bahasa Sunda" },
+            "B.SUNDA": { code: "Basd", fullName: "Bahasa Sunda" },
+            "BAHASA SUNDA": { code: "Basd", fullName: "Bahasa Sunda" },
+
+            "THS": { code: "THS", fullName: "Tahsin" },
+            "TAHSIN": { code: "THS", fullName: "Tahsin" },
+            "THFZ": { code: "THFZ", fullName: "Tahfidz" },
+            "TAHFIDZ": { code: "THFZ", fullName: "Tahfidz" },
+
+            "INF": { code: "INF", fullName: "Informatika" },
+            "INFORMATIKA": { code: "INF", fullName: "Informatika" },
+            "SM": { code: "SM", fullName: "Seni Musik / Mulok" },
+            "MULOK": { code: "MULOK", fullName: "Muatan Lokal" },
+            "MUATAN LOKAL": { code: "MULOK", fullName: "Muatan Lokal" }
+        };
 
         // Inisialisasi ikon Lucide & Tanggal Otomatis
         document.addEventListener('DOMContentLoaded', () => {
@@ -1226,50 +1302,28 @@
             parseAndStructureLeger(rawSheetMatrix, sheetName);
         }
 
-        // Singkatan otomatis cerdas untuk nama mata pelajaran agar muat 1 lembar tanpa terpotong
-        function abbreviateSubject(name) {
+        // Resolver Kode Mapel & Nama Lengkap Otomatis sesuai Standar Madrasah
+        function resolveSubjectInfo(name) {
             const clean = String(name).trim().replace(/\s+/g, ' ');
-            const map = {
-                "AL-QUR'AN HADIS": "QH",
-                "QURAN HADITS": "QH",
-                "AL QURAN HADITS": "QH",
-                "AKIDAH AKHLAK": "AA",
-                "AQIDAH AKHLAK": "AA",
-                "FIKIH": "FIK",
-                "FIQIH": "FIK",
-                "SEJARAH KEBUDAYAAN ISLAM": "SKI",
-                "PENDIDIKAN PANCASILA": "PPKn",
-                "PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN": "PPKn",
-                "PPKN": "PPKn",
-                "BAHASA INDONESIA": "B.IND",
-                "BAHASA ARAB": "B.ARB",
-                "MATEMATIKA": "MTK",
-                "ILMU PENGETAHUAN ALAM DAN SOSIAL": "IPAS",
-                "ILMU PENGETAHUAN ALAM": "IPA",
-                "ILMU PENGETAHUAN SOSIAL": "IPS",
-                "PENDIDIKAN JASMANI OLAHRAGA DAN KESEHATAN": "PJOK",
-                "PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN": "PJOK",
-                "SENI BUDAYA DAN PRAKARYA": "SBdP",
-                "SENI DAN BUDAYA": "SBdP",
-                "SENI RUPA": "S.RUPA",
-                "BAHASA INGGRIS": "B.ING",
-                "BAHASA SUNDA": "B.SND",
-                "BAHASA JAWA": "B.JW",
-                "INFORMATIKA": "INF",
-                "TAHFIDZ": "THFZ",
-                "MUATAN LOKAL": "MULOK",
-                "BASD": "Basd",
-                "THS": "THS",
-                "SM": "SM"
-            };
             const upper = clean.toUpperCase();
-            if (map[upper]) return map[upper];
-            if (clean.length <= 7) return clean;
-            const words = clean.split(' ');
-            if (words.length >= 2) {
-                return words.map(w => w[0]).join('').toUpperCase().slice(0, 5);
+
+            if (SUBJECT_CODE_DICTIONARY[upper]) {
+                return {
+                    shortName: SUBJECT_CODE_DICTIONARY[upper].code,
+                    fullName: SUBJECT_CODE_DICTIONARY[upper].fullName
+                };
             }
-            return clean.slice(0, 6);
+
+            if (clean.length <= 7) {
+                return { shortName: clean, fullName: clean };
+            }
+
+            const words = clean.split(' ');
+            const abbr = words.length >= 2
+                ? words.map(w => w[0]).join('').toUpperCase().slice(0, 5)
+                : clean.slice(0, 6);
+
+            return { shortName: abbr, fullName: clean };
         }
 
         // Pembersih angka skor
@@ -1282,7 +1336,7 @@
             return isNaN(num) ? null : num;
         }
 
-        // Deteksi kolom secara menyeluruh (Mendukung Header Bertingkat seperti PAI -> QH, AA, FIK, SKI & Mulok -> Basd, INF, THS, SM)
+        // Deteksi kolom secara menyeluruh (Mendukung Header Bertingkat seperti PAI -> QH, AA, FIK & Mulok -> Basd, THS)
         function parseAndStructureLeger(matrix, sheetName) {
             let headerRowIdx = -1;
             let bestScore = -1;
@@ -1317,7 +1371,7 @@
             const nextRow = matrix[headerRowIdx + 1] || [];
             const thirdRow = matrix[headerRowIdx + 2] || [];
 
-            // Deteksi apakah baris kedua merupakan sub-header (seperti QH, AA, FIK, SKI di bawah PAI atau Basd, INF, THS, SM di bawah Mulok)
+            // Deteksi apakah baris kedua merupakan sub-header (seperti QH, AA, FIK di bawah PAI atau Basd, THS di bawah Mulok)
             let hasSubHeaderRow = false;
             const nextRowNonEmpty = nextRow.filter(c => String(c || '').trim() !== '');
             if (nextRowNonEmpty.length >= 2) {
@@ -1354,7 +1408,7 @@
                 const topHeader = String(headerRow[c] || '').trim();
                 const subHeader = hasSubHeaderRow ? String(nextRow[c] || '').trim() : '';
 
-                // Prioritaskan baris bawah/kedua (subHeader) jika tersedia (contoh: PAI -> QH, AA, FIK, SKI; Mulok -> Basd, INF, THS, SM)
+                // Prioritaskan baris bawah/kedua (subHeader) jika tersedia (contoh: PAI -> QH, AA, FIK; Mulok -> Basd, THS)
                 let rawHeader = subHeader ? subHeader : topHeader;
                 const upper = rawHeader.toUpperCase();
                 const topUpper = topHeader.toUpperCase();
@@ -1413,10 +1467,11 @@
                 }
 
                 if (totalChecked > 0 && (numericCount / totalChecked) >= 0.3) {
+                    const resolved = resolveSubjectInfo(label);
                     potentialSubjectCols.push({
                         colIndex: c,
-                        fullName: label,
-                        shortName: abbreviateSubject(label),
+                        fullName: resolved.fullName,
+                        shortName: resolved.shortName,
                         enabled: true
                     });
                 }
@@ -1533,7 +1588,7 @@
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
                         : 'bg-slate-100 text-slate-400 border-slate-200 line-through hover:bg-slate-200'
                     }">
-                    ${idx + 1}. ${subj.shortName}
+                    ${idx + 1}. ${subj.shortName} <span class="font-normal opacity-75">(${subj.fullName})</span>
                 </button>
             `).join('');
         }
@@ -1660,11 +1715,11 @@
             `;
             colgroup.innerHTML = colgroupHtml;
 
-            // Header Tabel
+            // Header Tabel (Menampilkan kode mapel sesuai kaidah penulisan seperti BIndo, Bing, Basd, QH, AA, FIK, BA, PP, MTK, PJOK, SBP, THS, IPAS)
             let headerHtml = `
-                <th class="th-main py-1.5 px-0.5 text-center border">No</th>
-                <th class="th-main col-nama py-1.5 px-1.5 text-left border">Nama Siswa</th>
-                <th class="th-main py-1.5 px-0.5 text-center border">L/P</th>
+                <th class="th-main py-1.5 px-0.5 text-center border uppercase">No</th>
+                <th class="th-main col-nama py-1.5 px-1.5 text-left border uppercase">Nama Siswa</th>
+                <th class="th-main py-1.5 px-0.5 text-center border uppercase">L/P</th>
             `;
 
             activeSubjects.forEach(subj => {
@@ -1676,10 +1731,10 @@
             });
 
             headerHtml += `
-                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold">Jml</th>
-                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold">Rata</th>
-                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold">% Nilai</th>
-                <th class="th-main py-1.5 px-0.5 text-center border font-extrabold">Rank</th>
+                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold uppercase">Jml</th>
+                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold uppercase">Rata</th>
+                <th class="th-accent py-1.5 px-0.5 text-center border font-extrabold uppercase">% Nilai</th>
+                <th class="th-main py-1.5 px-0.5 text-center border font-extrabold uppercase">Rank</th>
             `;
             headerRow.innerHTML = headerHtml;
 
