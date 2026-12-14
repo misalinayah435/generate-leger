@@ -453,11 +453,11 @@
                     </div>
                 </details>
 
-                <!-- 4. Pengaturan Tanda Tangan (Ciomas) -->
+                <!-- 4. Pengaturan Tanda Tangan (Bogor) -->
                 <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-2.5">
                     <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                         <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[10px]">4</span>
-                        Tanda Tangan (Ciomas)
+                        Tanda Tangan (Bogor)
                     </h2>
 
                     <div>
@@ -790,9 +790,9 @@
                                         <p id="sig-kepmad-nip" class="text-[10px] text-slate-700 print:text-[7.5pt] leading-tight mt-0.5">NIP 197004182005012004</p>
                                     </div>
 
-                                    <!-- Bawah Kanan: Guru Kelas dengan Tempat Ciomas & Tanggal Cetak Otomatis -->
+                                    <!-- Bawah Kanan: Guru Kelas dengan Tempat Bogor & Tanggal Cetak Otomatis -->
                                     <div class="flex flex-col items-center text-center">
-                                        <p id="sig-tempat-tanggal" class="font-medium leading-tight">Ciomas, 10 Desember 2026</p>
+                                        <p id="sig-tempat-tanggal" class="font-medium leading-tight">Bogor, 10 Desember 2026</p>
                                         <p id="sig-guru-jabatan" class="font-medium leading-tight">Guru Kelas</p>
                                         <p class="leading-tight">&nbsp;</p>
                                         <div class="h-14 sm:h-16 print:h-9"></div>
@@ -1064,7 +1064,7 @@
             }
         }
 
-        // Format Tanggal Bahasa Indonesia Otomatis untuk Tempat Ciomas
+        // Format Tanggal Bahasa Indonesia Otomatis untuk Tempat Bogor
         function setAutomaticIndonesianDate() {
             const bulanIndo = [
                 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -1076,7 +1076,7 @@
             const thn = now.getFullYear();
             const el = document.getElementById('sig-tempat-tanggal');
             if (el) {
-                el.textContent = `Ciomas, ${tgl} ${bln} ${thn}`;
+                el.textContent = `Bogor, ${tgl} ${bln} ${thn}`;
             }
         }
 
